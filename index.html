@@ -674,7 +674,7 @@ const PROG={
   {n:"Fente statique haltères",s:4,r:"10-12/jbe",p:90,u:"haltère"},
   {n:"Mollets debout, machine",s:4,r:"12-15",p:60,u:"total"},
   {n:"Relevé de jambes suspendu",s:3,r:"10-15",p:60,u:"lesté"},
-  {n:"Gainage",s:3,r:"45-60",p:60,u:"option"}],ord:[0,1,3,2,4,5,6]},
+  {n:"Pallof press poulie",s:3,r:"10-12/côté",p:60,u:"total"}],ord:[0,1,3,2,4,5,6]},
  hautB:{w:"haut",label:"Vendredi",t:"HAUT B",ex:[
   {n:"Dips assistés",s:4,r:"8-10",p:150,u:"assist"},
   {n:"Rowing haltère un bras",s:4,r:"10-12/bras",p:120,u:"haltère"},
@@ -802,7 +802,7 @@ const OVR={
   3:{w:17.5,g:"Garde 17,5 kg · vise 11 par jambe (10 × 4 lundi) · enchaîne les 2 jambes, repos après · prise mixte si besoin"},
   4:{w:75,g:"Garde 75 · vise 15 sur les 4 séries (15 · 15 · 15 · 14 lundi) · 15 × 4 ? Passe à 80"},
   5:{g:"Prise habituelle · vise 9 sur la 1re série, 8 ensuite (bloqué à 7-8 depuis octobre) · descente lente 2 s, sans balancer"},
-  6:{w:10,g:"Gainage en priorité : 10 kg sur le milieu du dos · vise 55 s · pas de place ? Pallof press poulie 17,5 kg, 3 × 12 par côté, 3 s bras tendus (15 × 12 facile lundi)"}}},
+  6:{w:17.5,g:"Pallof press : 17,5 kg · vise 12 par côté, 3 s bras tendus, buste immobile · trop facile ? Éloigne-toi d'un pas ou rapproche les pieds"}}},
  hautC:{since:"29/11/2026",ex:{
   0:{w:27.5,g:"Garde 27,5 kg · vise 8 partout (8 · 8 · 7 · 6 dimanche) · 8 × 4 ? Passe à 30"},
   1:{w:35,g:"Moins d'assistance : 35 kg (10 × 4 dimanche) · vise 8"},
@@ -819,7 +819,7 @@ function ovrOf(k,i){const L=log[k]||[];if(!L.length)return null;const d=L[L.leng
    until = date de la première séance avec le nouvel exercice (exclue). */
 const RENAMED={bas:{0:{per:[{until:"02/11/2026",n:"Squat barre"}],mix:{"09/11/2026":"Squat barre libre (Smith prise)"}},
   4:{per:[{until:"09/11/2026",n:"Mollets debout, Smith machine"}]},
-  6:{per:[{until:"09/11/2026",n:"Gainage"}]},
+  6:{per:[{until:"09/11/2026",n:"Gainage"}],mix:{"16/11/2026":"Gainage"}},
   3:{per:[{until:"15/10/2026",n:"Fente bulgare"},{until:"02/11/2026",n:"Fente arrière haltères"}],mix:{"15/10/2026":"Fente bulgare S1-2 · arrière S3-4"}}},
  hautC:{2:{per:[{until:"08/11/2026",n:"Écarté incliné haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"}]}},
  hautB:{3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"}]}},
