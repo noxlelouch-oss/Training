@@ -716,15 +716,15 @@ const PROG={
   {n:"Développé incliné, machine",s:3,r:"10-12",p:120,u:"côté"},
   {n:"Pull-over, machine",s:3,r:"12-15",p:90,u:"côté"},
   {n:"Développé épaules, machine",s:3,r:"8-10",p:120,u:"côté"},
-  {n:"Face pull",s:3,r:"15-20",p:60,u:"total",sup:7},
+  {n:"Face pull",s:3,r:"15-20",p:60,u:"total"},
   {n:"Pushdown triceps, corde",s:3,r:"10-12",p:75,u:"total"},
-  {n:"Élévations latérales poulie",s:3,r:"12-15",p:45,u:"total",sup:5}],ord:[0,1,2,3,4,5,7,6]},
+  {n:"Élévations latérales, machine",s:3,r:"12-15",p:60,u:"côté"}],ord:[0,1,2,3,4,5,7,6]},
  hautC:{w:"haut",label:"Dimanche",t:"HAUT C",ex:[
   {n:"Développé couché, machine Hammer",s:4,r:"6-8",p:150,u:"côté"},
   {n:"Tractions assistées, prise neutre",s:4,r:"8-10",p:120,u:"assist"},
   {n:"Écarté, machine",s:3,r:"10-12",p:90,u:"côté"},
   {n:"Tirage horizontal poulie",s:3,r:"10-12",p:90,u:"total"},
-  {n:"Élévations latérales, machine",s:4,r:"12-15",p:60,u:"côté"},
+  {n:"Élévations latérales poulie",s:4,r:"12-15",p:60,u:"total"},
   {n:"Curl marteau corde, poulie",s:3,r:"10-12",p:75,u:"total"},
   {n:"Extension triceps overhead",s:3,r:"10-12",p:75,u:"total"},
   {n:"Crunch poulie haute",s:3,r:"12-15",p:60,u:"total"}]}
@@ -822,9 +822,9 @@ const OVR={
   2:{w:35,g:"Garde 35 kg par côté · vise 12 · 12 · 12 (12 · 12 · 10 vendredi, ton record) · 12 × 3 ? Passe à 37,5"},
   3:{w:30,g:"Garde 30 kg par côté avec 1 s de pause · vise 13 · 11 · 9 (13 · 10 · 7 vendredi) · 1 min 30-2 min de pause"},
   4:{w:22.5,g:"22,5 kg sur les 3 séries · vise 10 · 9 · 8 (10 · 9 puis 20 kg × 8 vendredi) · ne baisse pas la charge"},
-  5:{w:27.5,g:"Superset · passe à 27,5 kg (20 × 3 vendredi) · vise 15-20"},
+  5:{w:28.75,g:"Passe à 28,75 kg (20 × 3 à 25 vendredi, pas de 27,5 sur la poulie) · vise 15-20 · sous 15 ? Reviens à 25"},
   6:{w:25,g:"Nouveau : remplace l'extension overhead (bloquée à 12 · 12 · 10 depuis 4 semaines) · ~25 kg, ajuste pour 10-12 · coudes collés"},
-  7:{w:5,g:"Superset · poulie juste à côté du face pull · 5 kg · reps strictes · vise 12 · 12 · 10 (12 · 11 · 9 le 04/12)"}}},
+  7:{w:7.5,g:"Machine Realleader, après le face pull (sans superset, la machine est loin) · 7,5 kg par côté · vise 12-15 · machine prise ? Poulie 5 kg"}}},
  {since:"27/11/2026",ex:{
   0:{w:15,g:"Moins d'assistance : 15 kg (10 × 4 vendredi, même avec pauses courtes) · vise 8"},
   1:{w:22.5,g:"Garde 22,5 kg · vise 12 par bras (10 × 4 vendredi) · commence par le côté faible"},
@@ -879,7 +879,7 @@ const OVR={
   1:{w:35,g:"Garde 35 kg d'assistance · vise 9 (8 × 4 dimanche)"},
   2:{w:10,g:"Garde 10 kg · vise 12 · 12 · 10 (12 · 11 · 9 dimanche)"},
   3:{w:70,g:"70 kg, amplitude complète sur les 3 séries · poignée à 2-3 cm du ventre, 1 s de pause · vise 12"},
-  4:{w:7.5,g:"Machine Realleader · 7,5 kg par côté (5 × 15 facile le 06/12) · vise 12-15 · 1 min de pause · machine prise ? Poulie 5 kg"},
+  4:{w:5,g:"Poulie · 5 kg · reps strictes · vise 13 sur les 4 séries (13 · 12 · 12 le 06/12) · poulie prise ? Machine 7,5 kg/côté"},
   5:{w:25,g:"Nouveau : remplace le curl marteau haltères (bloqué à 10 · 9 · 8 depuis 5 semaines) · ~25 kg, ajuste pour 10-12 · pouces vers le haut"},
   6:{w:15,g:"Gardé (11 · 10 dimanche) · 15 kg, vise 11 · 11 puis 12,5 kg × 12 · si bloqué, Seated Dip Hammer"},
   7:{w:45,g:"Passe à 45 kg (15 × 3 dimanche) · vise 12-15"}}},
@@ -901,8 +901,8 @@ const RENAMED={bas:{0:{per:[{until:"02/11/2026",n:"Squat barre"}],mix:{"09/11/20
   4:{per:[{until:"09/11/2026",n:"Mollets debout, Smith machine"}]},
   6:{per:[{until:"09/11/2026",n:"Gainage"},{until:"30/11/2026",n:"Pallof press poulie"}],mix:{"16/11/2026":"Gainage"}},
   3:{per:[{until:"15/10/2026",n:"Fente bulgare"},{until:"02/11/2026",n:"Fente arrière haltères"},{until:"30/11/2026",n:"Fente statique haltères"}],mix:{"15/10/2026":"Fente bulgare S1-2 · arrière S3-4"}}},
- hautC:{4:{per:[{until:"06/12/2026",n:"Élévations latérales poulie"}]},0:{per:[{until:"06/12/2026",n:"Développé couché haltères"}]},2:{per:[{until:"08/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"06/12/2026",n:"Curl marteau"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"}]}},
- hautB:{3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"04/12/2026",n:"Extension triceps overhead"}]}},
+ hautC:{0:{per:[{until:"06/12/2026",n:"Développé couché haltères"}]},2:{per:[{until:"08/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"06/12/2026",n:"Curl marteau"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"}]}},
+ hautB:{3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"04/12/2026",n:"Extension triceps overhead"}]},7:{per:[{until:"04/12/2026",n:"Élévations latérales poulie"}]}},
  hautA:{2:{per:[{until:"26/11/2026",n:"Tirage vertical, pronation"}]},6:{per:[{until:"26/11/2026",n:"Curl incliné haltères"}]},4:{per:[{until:"11/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"09/09/2026",n:"Élévations latérales (saisie du 08/09)"}]},3:{per:[],mix:{"26/10/2026":"Remplacé : rowing haltères poitrine appuyée (12,5×10 · 15×10 · 15×10 · 17,5×10)","04/11/2026":"Remplacé : rowing haltères poitrine appuyée (17,5 × 8 · 8 · 10)"}}}};
 function nameAt(k,i,e){const x=RENAMED[k]&&RENAMED[k][i];if(x&&e){if(x.mix&&x.mix[e.d])return x.mix[e.d];const t=parseD(e.d);for(const p of (x.per||[]))if(t<parseD(p.until))return p.n;}return PROG[k].ex[i].n;}
 /* séances : début, durée, ordre des exercices */
