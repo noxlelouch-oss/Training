@@ -578,11 +578,11 @@ const VID={
  "Rowing barre":"tE6YfTP5DzY",
  "Écartés poulie horizontal":"WlIR9zNLV1s",
  "Élévations latérales poulie":"jD7Qbnlnz60",
- "Pushdown triceps, corde":"vPeQu_L-1n0",
- "Élévations latérales, machine":"zpPksPQGhXk",
- "Développé couché, machine Hammer":"kPi1grOKflU",
- "Curl marteau corde, poulie":"PslvRTdHJHY",
- "Roue abdominale":"EYY9yXWcpOY",
+ "Pushdown triceps, corde":["vPeQu_L-1n0","K--j4Qh9d2s","gikeEEV72d4"],
+ "Élévations latérales, machine":["zpPksPQGhXk","Ii1lFcET39Y","NG4vKphYYuU"],
+ "Développé couché, machine Hammer":["kPi1grOKflU","tGbdoYir9Es","_q4Xv-4SVes"],
+ "Curl marteau corde, poulie":["PslvRTdHJHY","vsarApmqJmo","mGR-KmEIaQk"],
+ "Roue abdominale":["EYY9yXWcpOY","nCh8VfWY5_g","ep26hq1kHwY"],
  "Curl incliné haltères":"wBvTNeXcbxQ",
  "Soulevé de terre roumain":"QrgidWFKaYs",
  "Squat barre":"OTMZp8KrRc8",
@@ -993,13 +993,13 @@ function goalOf(k,i){
 /* ---------- vidéos : si une démo disparaît de YouTube, on bascule sur la recherche ---------- */
 const VDKEY="muscu_vdead_v1";
 let VDEAD=(()=>{try{return JSON.parse(localStorage.getItem(VDKEY))||{};}catch(e){return{};}})();
-function vidOf(n){const id=VID[n];return id&&!VDEAD[id]?id:null;}
+function vidOf(n){const v=VID[n];const L=Array.isArray(v)?v:(v?[v]:[]);return L.find(id=>!VDEAD[id])||null;}
 function searchUrl(n){return"https://www.youtube.com/results?search_query="+encodeURIComponent(QRY[n]||(n+" technique musculation"));}
 function videoUrl(n){const id=vidOf(n);return id?"https://www.youtube.com/watch?v="+id:searchUrl(n);}
 function setDead(id,dead){if(dead)VDEAD[id]=1;else delete VDEAD[id];try{localStorage.setItem(VDKEY,JSON.stringify(VDEAD));}catch(e){}}
 function checkVids(){
   try{const t=+localStorage.getItem(VDKEY+"_t")||0;if(Date.now()-t<864e5)return;localStorage.setItem(VDKEY+"_t",String(Date.now()));}catch(e){}
-  Object.values(VID).forEach(id=>{const im=new Image();im.onload=()=>{const dead=im.naturalWidth<=120;if(dead!==!!VDEAD[id]){setDead(id,dead);if(S.screen==="seance")renderSeance();}};im.src="https://img.youtube.com/vi/"+id+"/mqdefault.jpg";});
+  Object.values(VID).flat().forEach(id=>{const im=new Image();im.onload=()=>{const dead=im.naturalWidth<=120;if(dead!==!!VDEAD[id]){setDead(id,dead);if(S.screen==="seance")renderSeance();}};im.src="https://img.youtube.com/vi/"+id+"/mqdefault.jpg";});
 }
 function vidThumb(img){if(img.naturalWidth<=120){const id=img.dataset.id,n=img.dataset.n;setDead(id,true);const b=img.closest(".vid");if(b){const I=INFO[n]||{};b.outerHTML='<div class="schema">'+(POSE[I.g]||"")+'</div><p class="note">Cette démo n\'est plus disponible sur YouTube. Le bouton ci-dessous ouvre d\'autres vidéos.</p>';}const a=document.querySelector(".vlinks a");if(a){a.href=searchUrl(n);a.textContent="▶ VOIR DES VIDÉOS";}}}
 
