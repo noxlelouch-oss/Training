@@ -112,6 +112,7 @@ a{color:inherit}
 .limt{background:var(--line2);color:var(--tx);font-size:12px;font-weight:800;letter-spacing:1px;padding:0 5px}
 .valid{height:46px;border:2px solid var(--bg);background:var(--red);color:var(--tx);font-family:var(--disp);font-size:19px;letter-spacing:3px;transform:skewX(-10deg);box-shadow:3px 3px 0 var(--bg)}
 
+.cancelbtn{display:block;margin:2px 0 10px auto;background:none;border:1px solid var(--line,#444);color:var(--mut,#aaa);font-family:var(--disp);font-size:13px;letter-spacing:2px;padding:8px 12px}
 .startbtn{height:56px;border:2px solid var(--tx);background:var(--red);color:var(--tx);font-family:var(--disp);font-size:21px;letter-spacing:2px;transform:skewX(-8deg);box-shadow:4px 4px 0 var(--tx);margin:2px 4px 6px 0}
 .prog .clk{font-family:var(--disp);font-size:15px;letter-spacing:1px;color:var(--tx);background:var(--red);padding:1px 7px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
 .sq.note{position:relative;color:var(--tx)}
@@ -1153,6 +1154,8 @@ function renderSeance(){
   const W=WARM[P.w]||WARM.haut;
   const started=!!((draft[k]||{})._m&&draft[k]._m.t0);
   let h=(!started&&!st.d)?'<button class="startbtn" data-a="start">COMMENCER LA SÉANCE</button>':'';
+  const cancelBtn=(started||st.d)?'<button class="cancelbtn" data-a="cancel">✕ ANNULER LA SÉANCE</button>':'';
+  if(!st.d)h+=cancelBtn;
   h+='<section class="warm"><button class="warmhead" data-a="warm" aria-expanded="'+S.warm+'"><span style="font-family:var(--disp);font-size:14px;color:var(--red2)">✓</span><b>ÉCHAUFFEMENT · 10 MIN</b><small>'+(S.warm?"MASQUER":"DÉTAIL ›")+'</small></button>';
   if(S.warm)h+='<div class="warmbody">'+W.map(w=>'<div class="wi"><span class="glyph">'+(POSE[w.g]||"")+'</span><p><strong>'+esc(w.n)+'</strong>'+esc(w.d)+'</p></div>').join("")+'</div>';
   h+='</section>';
@@ -1197,6 +1200,7 @@ function renderSeance(){
     h+='</section>';
   });
   h+='<button class="finish" data-a="askFinish">TERMINER LA SÉANCE</button>';
+  if(st.d)h+=cancelBtn;
   h+='<p class="note">Ta saisie est gardée automatiquement, même si tu fermes la page. « Terminer la séance » l\'envoie dans l\'historique.</p>';
   $("#list").innerHTML=h;
 }
@@ -1265,6 +1269,7 @@ function wakeOff(){try{if(S.wake)S.wake.release();}catch(e){}S.wake=null;}
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a,k=S.cur;
+  if(a==="cancel"){const st=dayStats(k);modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Annuler la séance"><span class="disp">ANNULER LA SÉANCE ?</span><p>'+PROG[k].t+' · '+PROG[k].label.toUpperCase()+'<br>Le chrono s\'arrête'+(st.d?' et les '+st.d+' séries saisies sont effacées':'')+'. Rien n\'est ajouté à l\'historique.</p><div class="two"><button data-m="close">GARDER</button><button class="go" data-m="cancelDo">ANNULER LA SÉANCE</button></div></div></div>');return;}
   if(a==="warm"){S.warm=!S.warm;renderSeance();return;}
   if(a==="start"){const P=PROG[k];modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Commencer la séance"><span class="disp">COMMENCER LA SÉANCE ?</span><p>'+P.t+' · '+P.label.toUpperCase()+'<br>Le chrono de séance démarre maintenant.</p><div class="two"><button data-m="close">ANNULER</button><button class="go" data-m="start">COMMENCER</button></div></div></div>');return;}
   if(a==="toggle"){const i=+b.dataset.i;S.open[k]=(openIdx()===i)?-1:i;renderSeance();return;}
@@ -1442,6 +1447,7 @@ $("#layer").addEventListener("click",ev=>{
   if(m==="lastDet"){const k=S.cur,L=log[k]||[];const e=L[L.length-1];closeModal();if(e){S.det={k,idx:L.length-1,e,t:parseD(e.d).getTime()};go("det");}}
   if(m==="finish")finish();
   if(m==="noteSave"||m==="noteDel"){const k=S.cur,i=+b.dataset.i,mt=meta(k);if(!mt.c||typeof mt.c!=="object")mt.c={};const v=m==="noteDel"?"":($("#noteTxt").value||"").trim();if(v)mt.c[i]=v;else delete mt.c[i];saveDraft();closeModal();renderSeance();toast(v?"Commentaire noté. Il partira avec ta séance.":"Commentaire effacé.");}
+  if(m==="cancelDo"){const k=S.cur;draft[k]={};saveDraft();S.open[k]=null;closeModal();wakeOff();renderSeance();tickUI(true);window.scrollTo({top:0});toast("Séance annulée.");}
   if(m==="start"){const k=S.cur,mt=meta(k);mt.t0=Date.now();mt.last=0;mt.ord=[];saveDraft();closeModal();fire("start");wakeOn();renderSeance();tickUI(true);}
   if(m==="day"){S.cur=b.dataset.k;saveUI();closeModal();renderSeance();window.scrollTo({top:0});tickUI(true);}
   if(m==="play"){const id=b.dataset.id;b.outerHTML='<div class="vid"><iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="Démonstration" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>';}
