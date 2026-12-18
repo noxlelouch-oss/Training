@@ -486,6 +486,11 @@ const INFO={
  m:"Grand pectoral (bas) · triceps, deltoïde antérieur",
  t:["Buste penché en avant : c'est ce qui déplace le travail des triceps vers les pecs","Coudes légèrement écartés du corps","Machine assistée : moins de kilos = plus dur. Baisse l'assistance de 2,5 kg quand tu fais le haut de la fourchette sur toutes les séries"],
  x:"Descendre plus bas que ce que l'épaule tolère sans douleur"},
+"Rowing assis, Cybex":{g:"row",
+ d:"Départ : assis face à la machine Cybex Eagle NX Row, poitrine contre le coussin, bras tendus, une poignée dans chaque main. Arrivée : coudes tirés vers l'arrière, omoplates serrées.",
+ m:"Milieu du dos (rhomboïdes, trapèzes moyens), grand dorsal · biceps, arrière d'épaule",
+ t:["Règle le siège pour que les poignées arrivent à hauteur du bas de la poitrine","Poitrine collée au coussin : aucun élan possible","Commence en serrant les omoplates, puis tire avec les coudes","1 s serré, 2 s pour revenir","Les deux bras en même temps : 2 fois plus rapide que l'haltère"],
+ x:"Décoller la poitrine du coussin ou hausser les épaules"},
 "Rowing haltère un bras":{g:"row",
  d:"Départ : un genou et une main sur le banc, haltère bras tendu vers le sol. Arrivée : haltère tiré vers la hanche, coude le long du corps, omoplate serrée.",
  m:"Grands dorsaux, trapèzes moyens · biceps, rhomboïdes",
@@ -602,6 +607,7 @@ const VID={
  "Fente arrière haltères":"Zz8DrsAUIZo",
  "Fente statique haltères":"lJeZk3r3RWM",
  "Dips assistés":["G4c3xkFat-w","kbmVlw-i0Vs","uW8aNI6EN30"],
+ "Rowing assis, Cybex":["kUJS9T-zMQk","BJVqr8-XxBo","8M06IlIu_sY"],
  "Rowing haltère un bras":["xJX8_oLf-Vo","pYcpY20QaE8","dtNu762e_BA"],
  "Pull-over poulie":"0khkYXJgVs0",
  "Développé militaire haltères":"L0z13X2C0UU",
@@ -628,6 +634,7 @@ const VID={
  "Développé couché, machine":"_q4Xv-4SVes"
 };
 const QRY={
+ "Rowing assis, Cybex":"cybex eagle nx row technique",
  "Rowing T-bar, appui poitrine":"t-bar row appui poitrine technique",
  "Leg curl assis":"leg curl assis technique ischios",
  "Mollets debout, machine":"hammer strength standing calf raise technique",
@@ -728,7 +735,7 @@ const PROG={
   {n:"Suspension à la barre",s:2,r:"max (secondes)",p:60,u:"lesté"}],ord:[0,1,3,2,4,5,6,7]},
  hautB:{w:"haut",label:"Vendredi",t:"HAUT B",ex:[
   {n:"Dips assistés",s:4,r:"8-10",p:150,u:"assist"},
-  {n:"Rowing haltère un bras",s:4,r:"10-12/bras",p:120,u:"haltère"},
+  {n:"Rowing assis, Cybex",s:4,r:"10-12",p:120,u:"total"},
   {n:"Développé incliné, machine",s:3,r:"10-12",p:120,u:"côté"},
   {n:"Pull-over, machine",s:3,r:"12-15",p:90,u:"côté"},
   {n:"Développé épaules, machine",s:3,r:"8-10",p:120,u:"côté"},
@@ -843,7 +850,7 @@ const OVR={
   4:{w:12.5,g:"Garde 12,5 kg · descente en 3-4 s + 1 s de pause en bas · vise 10-12 (sans tempo, 15 reps restent trop faciles)"}}}],
  hautB:[{since:"11/12/2026",ex:{
   0:{w:12.5,g:"Moins d'assistance : 12,5 kg (9 × 4 vendredi, objectif atteint) · vise 8 · sans pause bras tendus"},
-  1:{w:25,g:"Garde 25 kg · vise 12 par bras (10 × 4 vendredi) · commence par le côté faible"},
+  1:{w:54,g:"Nouveau : remplace le rowing haltère (trop long, bras par bras) · ~50-55 kg, ajuste pour 10-12 · poitrine collée au coussin"},
   2:{w:35,g:"Garde 35 kg par côté · vise 12 × 3 (12 · 12 · 11 vendredi) · désormais sans pause bras tendus : quelques reps de moins, c'est normal"},
   3:{w:30,g:"Garde 30 kg par côté avec 1 s de pause en étirement · vise 14 · 13 · 11 (13 · 13 · 9 vendredi)"},
   4:{w:22.5,g:"Garde 22,5 kg, sans pause en haut · vise 9 · 8 · 7 (8 · 8 · 6 vendredi, nouvelle base)"},
@@ -955,7 +962,7 @@ const RENAMED={bas:{0:{per:[{until:"02/11/2026",n:"Squat barre"}],mix:{"09/11/20
   6:{per:[{until:"09/11/2026",n:"Gainage"},{until:"30/11/2026",n:"Pallof press poulie"}],mix:{"16/11/2026":"Gainage"}},
   3:{per:[{until:"15/10/2026",n:"Fente bulgare"},{until:"02/11/2026",n:"Fente arrière haltères"},{until:"30/11/2026",n:"Fente statique haltères"}],mix:{"15/10/2026":"Fente bulgare S1-2 · arrière S3-4"}}},
  hautC:{4:{per:[{until:"13/12/2026",n:"Élévations latérales poulie"}]},0:{per:[{until:"06/12/2026",n:"Développé couché haltères"}]},2:{per:[{until:"08/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"06/12/2026",n:"Curl marteau"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"}]}},
- hautB:{3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"04/12/2026",n:"Extension triceps overhead"}]},7:{per:[{until:"04/12/2026",n:"Élévations latérales poulie"}]}},
+ hautB:{1:{per:[{until:"11/12/2026",n:"Rowing haltère un bras"}]},3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"04/12/2026",n:"Extension triceps overhead"}]},7:{per:[{until:"04/12/2026",n:"Élévations latérales poulie"}]}},
  hautA:{3:{per:[{until:"16/12/2026",n:"Rowing barre"}]},2:{per:[{until:"26/11/2026",n:"Tirage vertical, pronation"}]},6:{per:[{until:"26/11/2026",n:"Curl incliné haltères"}]},4:{per:[{until:"11/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"09/09/2026",n:"Élévations latérales (saisie du 08/09)"}]},3:{per:[],mix:{"26/10/2026":"Remplacé : rowing haltères poitrine appuyée (12,5×10 · 15×10 · 15×10 · 17,5×10)","04/11/2026":"Remplacé : rowing haltères poitrine appuyée (17,5 × 8 · 8 · 10)"}}}};
 function nameAt(k,i,e){const x=RENAMED[k]&&RENAMED[k][i];if(x&&e){if(x.mix&&x.mix[e.d])return x.mix[e.d];const t=parseD(e.d);for(const p of (x.per||[]))if(t<parseD(p.until))return p.n;}return PROG[k].ex[i].n;}
 /* séances : début, durée, ordre des exercices */
@@ -1102,7 +1109,7 @@ const MUSC={
  "Développé couché barre":PUSH,"Développé incliné haltères":PUSH,"Développé incliné, machine":PUSH,"Développé couché, machine":PUSH,"Développé couché haltères":PUSH,"Développé couché, machine Hammer":PUSH,
  "Dips assistés":{"PECS":1,"TRICEPS":.5},
  "Écarté, machine":{"PECS":1},"Écarté incliné haltères":{"PECS":1},"Écartés poulie horizontal":{"PECS":1},
- "Tirage vertical, pronation":PULL,"Tirage vertical, Cybex":PULL,"Rowing barre":PULL,"Rowing T-bar, appui poitrine":PULL,"Rowing haltère un bras":PULL,"Tirage horizontal poulie":PULL,"Tractions assistées, prise neutre":PULL,
+ "Tirage vertical, pronation":PULL,"Tirage vertical, Cybex":PULL,"Rowing barre":PULL,"Rowing T-bar, appui poitrine":PULL,"Rowing haltère un bras":PULL,"Rowing assis, Cybex":PULL,"Tirage horizontal poulie":PULL,"Tractions assistées, prise neutre":PULL,
  "Pull-over poulie":{"DOS":1},"Pull-over, machine":{"DOS":1},
  "Élévations latérales poulie":{"ÉPAULES":1},"Développé épaules, machine":{"ÉPAULES":1,"TRICEPS":.5},"Développé militaire haltères":{"ÉPAULES":1,"TRICEPS":.5},
  "Face pull":{"ÉPAULES":1,"DOS":.5},
