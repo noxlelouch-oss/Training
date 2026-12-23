@@ -471,6 +471,11 @@ const INFO={
  m:"Grand droit, abdos profonds · dorsaux, épaules, triceps en soutien",
  t:["Dos légèrement arrondi (dos rond du chat), fessiers serrés","Arrête-toi avant que le bas du dos se creuse","Retour : ce sont les abdos qui tirent, pas les bras","Inspire en allant, souffle en revenant","Progression : amplitude d'abord, puis reps (15), puis lenteur, plus tard debout"],
  x:"Laisser le bas du dos se creuser en bout de course, ou reculer les fesses au retour"},
+"Woodchop poulie":{g:"plank",
+ d:"Départ : poulie en haut, de profil, poignée tenue à deux mains au-dessus de l'épaule côté poulie, bras presque tendus. Arrivée : poignée en bas, vers la hanche opposée, buste et hanches tournés.",
+ m:"Obliques, grand droit de l'abdomen · ceinture abdominale",
+ t:["Ce sont les hanches et le buste qui tournent : les bras guident, ils ne tirent pas","Mains devant le milieu de la poitrine, bras presque tendus et bloqués","Le pied arrière pivote sur la pointe pendant la rotation","Tu dois sentir le côté du ventre : si ce sont les pecs, baisse le poids","Remonte lentement, en contrôlant"],
+ x:"Tirer avec les bras comme un écarté, ou se pencher sur le côté au lieu de tourner"},
 "Pallof press poulie":{g:"plank",
  d:"Debout de côté par rapport à la poulie réglée à hauteur de poitrine, poignée tenue à deux mains contre le sternum. Tends les bras devant toi, tiens 2 secondes sans laisser le buste tourner, puis ramène.",
  m:"Abdos profonds, obliques · gainage anti-rotation",
@@ -593,6 +598,7 @@ const INFO={
 /* Vidéos vérifiées : lecteur intégré + 3 images extraites du mouvement.
    Les autres exercices ouvrent une recherche YouTube ciblée. */
 const VID={
+ "Woodchop poulie":["PCQCwP1Xy0g","wY9yMkDGsPI","Qx9V1zuzSVA"],
  "Développé couché barre":["TbVpM5yd6QM","rT7DgCr-3pg","BkC7bIGqgjs"],
  "Développé incliné haltères":["BpBSWeHH_Os","OC7Qs_SAO2E","5iACxPVXKGg"],
  "Tirage vertical, pronation":"QFjdQ0bvhMQ",
@@ -640,6 +646,7 @@ const VID={
  "Développé couché, machine":"_q4Xv-4SVes"
 };
 const QRY={
+ "Woodchop poulie":"cable woodchop haut vers bas technique",
  "Dips assis, machine Hammer":"hammer strength seated dip technique",
  "Rowing assis, Cybex":"cybex eagle nx row technique",
  "Rowing T-bar, appui poitrine":"t-bar row appui poitrine technique",
@@ -730,7 +737,7 @@ const PROG={
   {n:"Écarté, machine",s:3,r:"10-12",p:90,u:"côté"},
   {n:"Élévations latérales poulie",s:3,r:"12-15",p:60,u:"total"},
   {n:"Curl machine, Cybex",s:3,r:"10-12",p:75,u:"total"},
-  {n:"Pallof press poulie",s:3,r:"10-12/côté",p:60,u:"total"}]},
+  {n:"Woodchop poulie",s:3,r:"12/côté",p:60,u:"total"}]},
  bas:{w:"bas",label:"Lundi",t:"BAS",ex:[
   {n:"Squat, Smith machine",s:4,r:"6-8",p:150,u:"côté"},
   {n:"Soulevé de terre roumain",s:4,r:"8-10",p:150,u:"côté"},
@@ -812,7 +819,7 @@ const OVR={
   4:{w:10,g:"Bloqué à 10 · 8 · 6-7 depuis 4 semaines après les 2 développés · passe à 10 kg et vise 12 · 12 · 10 · poignées au MILIEU de la poitrine (pas vers les épaules), 1 s en étirement"},
   5:{w:5,g:"Reps strictes · vise 14 partout (14 · 13 · 12 mercredi)"},
   6:{w:50,g:"Cran au-dessus de 45,5 (12 · 12 · 9 + 5 mercredi) · vise 10-12 · dernière série en pause-repos"},
-  7:{w:15,g:"Garde 15 kg · éloigne-toi d'un demi-pas de la poulie · tiens 5 s bras tendus · vise 12 par côté (12 × 3 mercredi)"}}},
+  7:{w:12.5,g:"Nouveau : remplace le Pallof (trop ennuyeux) · ~12,5-15 kg · vise 12 par côté · les hanches tournent, les bras guident"}}},
  {since:"09/12/2026",ex:{
   0:{w:22.5,g:"Garde 22,5 kg · vise 6 · 6 · 5 · 5 (6 · 5 · 4 puis 20 kg × 6 mercredi, perturbé par la rep à 27,5) · vérifie les disques des deux côtés"},
   1:{w:22.5,g:"Garde 22,5 kg · vise 10 · 10 · 8 · 8 (10 · 9 · 7 · 7 mercredi, fatigué après le DCB) · monte les haltères avec les genoux"},
@@ -988,7 +995,7 @@ const RENAMED={bas:{0:{per:[{until:"02/11/2026",n:"Squat barre"}],mix:{"09/11/20
   3:{per:[{until:"15/10/2026",n:"Fente bulgare"},{until:"02/11/2026",n:"Fente arrière haltères"},{until:"30/11/2026",n:"Fente statique haltères"}],mix:{"15/10/2026":"Fente bulgare S1-2 · arrière S3-4"}}},
  hautC:{4:{per:[{until:"13/12/2026",n:"Élévations latérales poulie"}]},0:{per:[{until:"06/12/2026",n:"Développé couché haltères"}]},2:{per:[{until:"08/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"06/12/2026",n:"Curl marteau"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"20/12/2026",n:"Extension triceps overhead"}]}},
  hautB:{1:{per:[{until:"11/12/2026",n:"Rowing haltère un bras"}]},3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"04/12/2026",n:"Extension triceps overhead"}]},7:{per:[{until:"04/12/2026",n:"Élévations latérales poulie"}]}},
- hautA:{3:{per:[{until:"16/12/2026",n:"Rowing barre"}]},2:{per:[{until:"26/11/2026",n:"Tirage vertical, pronation"}]},6:{per:[{until:"26/11/2026",n:"Curl incliné haltères"}]},4:{per:[{until:"11/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"09/09/2026",n:"Élévations latérales (saisie du 08/09)"}]},3:{per:[],mix:{"26/10/2026":"Remplacé : rowing haltères poitrine appuyée (12,5×10 · 15×10 · 15×10 · 17,5×10)","04/11/2026":"Remplacé : rowing haltères poitrine appuyée (17,5 × 8 · 8 · 10)"}}}};
+ hautA:{7:{per:[{until:"16/12/2026",n:"Pallof press poulie"}]},3:{per:[{until:"16/12/2026",n:"Rowing barre"}]},2:{per:[{until:"26/11/2026",n:"Tirage vertical, pronation"}]},6:{per:[{until:"26/11/2026",n:"Curl incliné haltères"}]},4:{per:[{until:"11/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"09/09/2026",n:"Élévations latérales (saisie du 08/09)"}]},3:{per:[],mix:{"26/10/2026":"Remplacé : rowing haltères poitrine appuyée (12,5×10 · 15×10 · 15×10 · 17,5×10)","04/11/2026":"Remplacé : rowing haltères poitrine appuyée (17,5 × 8 · 8 · 10)"}}}};
 function nameAt(k,i,e){const x=RENAMED[k]&&RENAMED[k][i];if(x&&e){if(x.mix&&x.mix[e.d])return x.mix[e.d];const t=parseD(e.d);for(const p of (x.per||[]))if(t<parseD(p.until))return p.n;}return PROG[k].ex[i].n;}
 /* séances : début, durée, ordre des exercices */
 function meta(k){if(!draft[k])draft[k]={};if(!draft[k]._m||typeof draft[k]._m!=="object")draft[k]._m={};return draft[k]._m;}
@@ -1147,7 +1154,7 @@ const MUSC={
  "Squat, Smith machine":LEGQ,"Squat barre":LEGQ,"Squat barre libre (Smith prise)":LEGQ,"Fente statique haltères":LEGQ,"Roue abdominale":{"ABDOS":1},"Presse à cuisses 45°":LEGQ,"Fente bulgare":LEGQ,"Fente arrière haltères":LEGQ,
  "Soulevé de terre roumain":{"ISCHIOS / FESSIERS":1,"DOS":.5},"Leg curl assis":{"ISCHIOS / FESSIERS":1},
  "Mollets debout, machine":{"MOLLETS":1},"Mollets debout, Smith machine":{"MOLLETS":1},
- "Relevé de jambes suspendu":{"ABDOS":1},"Crunch poulie haute":{"ABDOS":1},"Pallof press poulie":{"ABDOS":1},"Gainage":{"ABDOS":1}
+ "Relevé de jambes suspendu":{"ABDOS":1},"Crunch poulie haute":{"ABDOS":1},"Pallof press poulie":{"ABDOS":1},"Woodchop poulie":{"ABDOS":1},"Gainage":{"ABDOS":1}
 };
 function weekVol(){
   const end=new Date();end.setHours(23,59,59,999);const start=new Date(end.getTime()-7*864e5+1);
