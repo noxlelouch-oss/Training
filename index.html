@@ -112,6 +112,7 @@ a{color:inherit}
 .limt{background:var(--line2);color:var(--tx);font-size:12px;font-weight:800;letter-spacing:1px;padding:0 5px}
 .valid{height:46px;border:2px solid var(--bg);background:var(--red);color:var(--tx);font-family:var(--disp);font-size:19px;letter-spacing:3px;transform:skewX(-10deg);box-shadow:3px 3px 0 var(--bg)}
 
+.rptag{display:inline-block;background:var(--red);color:#fff!important;-webkit-text-fill-color:#fff;font-family:var(--disp);font-size:13px;letter-spacing:1px;padding:3px 7px;margin-left:8px;vertical-align:middle;line-height:1}
 .rpnote{margin:6px 0 4px;font-size:13px;font-weight:700;color:var(--red);letter-spacing:.2px}
 .cancelbtn{display:block;margin:2px 0 10px auto;background:none;border:1px solid var(--line,#444);color:var(--mut,#aaa);font-family:var(--disp);font-size:13px;letter-spacing:2px;padding:8px 12px}
 .startbtn{height:56px;border:2px solid var(--tx);background:var(--red);color:var(--tx);font-family:var(--disp);font-size:21px;letter-spacing:2px;transform:skewX(-8deg);box-shadow:4px 4px 0 var(--tx);margin:2px 4px 6px 0}
@@ -1280,14 +1281,14 @@ function renderSeance(){
         h+='<div class="sdone"><span class="sn">S'+(j+1)+'</span><span class="v">'+esc(setTxt(wv||0,rv||0,e.u))+'</span>'+(dv0(k,i,j).pr?'<span class="rec">🏆 RECORD</span>':c.up?'<span class="better2">▲ MIEUX</span>':'')+(s.lim?'<span class="limt">LIMITE</span>':'')
           +'<button class="edit" data-a="undo" data-i="'+i+'" data-j="'+j+'" aria-label="Modifier la série '+(j+1)+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5l4 4L7 21H3v-4z"/></svg></button></div>';
       }else if(j===act){
-        h+='<div class="sact" data-i="'+i+'" data-j="'+j+'"><div class="hd"><b>SÉRIE '+(j+1)+'</b><span>dernière fois : '+esc(lt)+'</span></div>'+(e.rp&&j===ss.length-1?'<div class="rpnote">PAUSE-REPOS : va à l\'échec, souffle 15 s, puis encore 2-3 reps · note le total en commentaire (ex. 10 + 3)</div>':'')+'<div class="fields">'
+        h+='<div class="sact" data-i="'+i+'" data-j="'+j+'"><div class="hd"><b>SÉRIE '+(j+1)+(e.rp&&j===ss.length-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</b><span>dernière fois : '+esc(lt)+'</span></div>'+(e.rp&&j===ss.length-1?'<div class="rpnote">PAUSE-REPOS : va à l\'échec, souffle 15 s, puis encore 2-3 reps · note le total en commentaire (ex. 10 + 3)</div>':'')+'<div class="fields">'
           +'<label><span>'+U.w+'</span><div class="stp'+(c.wUp?" up":"")+'" data-f="w"><button class="mi" data-a="step" data-f="w" data-d="-1" aria-label="Diminuer">−</button><input data-f="w" inputmode="decimal" autocomplete="off" value="'+esc(String(s.w).replace(".",","))+'" aria-label="'+U.w+' série '+(j+1)+'"><button class="pl" data-a="step" data-f="w" data-d="1" aria-label="Augmenter">+</button></div></label>'
           +'<label><span>'+U.r+'</span><div class="stp'+(c.rUp?" up":"")+'" data-f="r"><button class="mi" data-a="step" data-f="r" data-d="-1" aria-label="Diminuer">−</button><input data-f="r" inputmode="numeric" autocomplete="off" value="'+esc(s.r)+'" aria-label="'+U.r+' série '+(j+1)+'"><button class="pl" data-a="step" data-f="r" data-d="1" aria-label="Augmenter">+</button></div></label>'
           +'</div><div class="better"'+(c.up?"":" hidden")+'>▲ MIEUX QUE LA DERNIÈRE FOIS</div>'
           +'<div class="vrow"><button class="lim'+(s.lim?" on":"")+'" data-a="lim" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+s.lim+'"><span>'+(s.lim?"✓ ":"")+'LIMITE</span><small>c\'était mon max</small></button>'
           +'<button class="valid" data-a="valid" data-i="'+i+'" data-j="'+j+'">VALIDER</button></div></div>';
       }else{
-        h+='<div class="spend"><span class="sn">S'+(j+1)+'</span><span>dernière fois : '+esc(lt)+(e.rp&&j===ss.length-1?' · pause-repos à la fin':'')+'</span></div>';
+        h+='<div class="spend"><span class="sn">S'+(j+1)+'</span><span>dernière fois : '+esc(lt)+'</span>'+(e.rp&&j===ss.length-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</div>';
       }
     });
     h+='</section>';
