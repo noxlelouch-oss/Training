@@ -114,7 +114,10 @@ a{color:inherit}
 
 .rptag{display:inline-block;background:var(--red);color:#fff!important;-webkit-text-fill-color:#fff;font-family:var(--disp);font-size:13px;letter-spacing:1px;padding:3px 7px;margin-left:8px;vertical-align:middle;line-height:1}
 .fields.rpx{grid-template-columns:1fr 1fr;margin-top:6px;align-items:center}
-.fields.rpx label{grid-column:2}
+.fields.rpx label,.fields.rpx .lim{grid-column:2}
+.fields.rpx .lim{width:100%;flex:none}
+.rp15{grid-column:1;grid-row:1;height:46px;border:2px solid var(--red);background:transparent;color:var(--red);font-family:var(--disp);font-size:14px;letter-spacing:1px}
+.fields.rpx+.vrow .valid{flex:1}
 .fields.rpx label>span{color:var(--red);font-size:11px}
 .fields.rpx .stp{height:36px}
 .fields.rpx .stp button,.fields.rpx .stp input{height:32px;font-size:17px}
@@ -1290,9 +1293,12 @@ function renderSeance(){
         h+='<div class="sact" data-i="'+i+'" data-j="'+j+'"><div class="hd"><b>SÉRIE '+(j+1)+(e.rp&&j===ss.length-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</b><span>dernière fois : '+esc(lt)+'</span></div>'+(e.rp&&j===ss.length-1?'<div class="rpnote">PAUSE-REPOS : à l\'échec, 15 s de pause, puis 2-3 reps en plus</div>':'')+'<div class="fields">'
           +'<label><span>'+U.w+'</span><div class="stp'+(c.wUp?" up":"")+'" data-f="w"><button class="mi" data-a="step" data-f="w" data-d="-1" aria-label="Diminuer">−</button><input data-f="w" inputmode="decimal" autocomplete="off" value="'+esc(String(s.w).replace(".",","))+'" aria-label="'+U.w+' série '+(j+1)+'"><button class="pl" data-a="step" data-f="w" data-d="1" aria-label="Augmenter">+</button></div></label>'
           +'<label><span>'+U.r+'</span><div class="stp'+(c.rUp?" up":"")+'" data-f="r"><button class="mi" data-a="step" data-f="r" data-d="-1" aria-label="Diminuer">−</button><input data-f="r" inputmode="numeric" autocomplete="off" value="'+esc(s.r)+'" aria-label="'+U.r+' série '+(j+1)+'"><button class="pl" data-a="step" data-f="r" data-d="1" aria-label="Augmenter">+</button></div></label>'
-          +'</div>'+(e.rp&&j===ss.length-1?'<div class="fields rpx"><span class="rpl">+ REPS APRÈS<br>LA PAUSE (15 S)</span><label><span>REPS EN PLUS</span><div class="stp" data-f="x"><button class="mi" data-a="step" data-f="x" data-d="-1" aria-label="Diminuer">−</button><input data-f="x" inputmode="numeric" autocomplete="off" value="'+esc(s.x||"0")+'" aria-label="Reps après la pause"><button class="pl" data-a="step" data-f="x" data-d="1" aria-label="Augmenter">+</button></div></label></div>':'')+'<div class="better"'+(c.up?"":" hidden")+'>▲ MIEUX QUE LA DERNIÈRE FOIS</div>'
-          +'<div class="vrow"><button class="lim'+(s.lim?" on":"")+'" data-a="lim" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+s.lim+'"><span>'+(s.lim?"✓ ":"")+'LIMITE</span><small>c\'était mon max</small></button>'
-          +'<button class="valid" data-a="valid" data-i="'+i+'" data-j="'+j+'">VALIDER</button></div></div>';
+          +'</div>'+'<div class="better"'+(c.up?"":" hidden")+'>▲ MIEUX QUE LA DERNIÈRE FOIS</div>'
+          +(e.rp&&j===ss.length-1
+            ?'<div class="fields rpx"><button class="rp15" data-a="rp15">LANCER LA PAUSE 15 S</button>'+'<button class="lim'+(s.lim?" on":"")+'" data-a="lim" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+s.lim+'"><span>'+(s.lim?"✓ ":"")+'LIMITE</span><small>c\'était mon max</small></button>'+'</div>'
+             +'<div class="fields rpx"><span class="rpl">APRÈS LA PAUSE :<br>2-3 REPS EN PLUS</span>'+'<label><span>REPS EN PLUS</span><div class="stp" data-f="x"><button class="mi" data-a="step" data-f="x" data-d="-1" aria-label="Diminuer">−</button><input data-f="x" inputmode="numeric" autocomplete="off" value="'+esc(s.x||"0")+'" aria-label="Reps après la pause"><button class="pl" data-a="step" data-f="x" data-d="1" aria-label="Augmenter">+</button></div></label>'+'</div>'
+             +'<div class="vrow">'+'<button class="valid" data-a="valid" data-i="'+i+'" data-j="'+j+'">VALIDER</button>'+'</div>'
+            :'<div class="vrow">'+'<button class="lim'+(s.lim?" on":"")+'" data-a="lim" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+s.lim+'"><span>'+(s.lim?"✓ ":"")+'LIMITE</span><small>c\'était mon max</small></button>'+'<button class="valid" data-a="valid" data-i="'+i+'" data-j="'+j+'">VALIDER</button>'+'</div>')+'</div>';
       }else{
         h+='<div class="spend"><span class="sn">S'+(j+1)+'</span><span>dernière fois : '+esc(lt)+'</span>'+(e.rp&&j===ss.length-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</div>';
       }
@@ -1370,6 +1376,7 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a,k=S.cur;
   if(a==="cancel"){const st=dayStats(k);modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Annuler la séance"><span class="disp">ANNULER LA SÉANCE ?</span><p>'+PROG[k].t+' · '+PROG[k].label.toUpperCase()+'<br>Le chrono s\'arrête'+(st.d?' et les '+st.d+' séries saisies sont effacées':'')+'. Rien n\'est ajouté à l\'historique.</p><div class="two"><button data-m="close">GARDER</button><button class="go" data-m="cancelDo">ANNULER LA SÉANCE</button></div></div></div>');return;}
+  if(a==="rp15"){S.restEnd=Date.now()+15000;S.restTotal=15;S.restNext="";S.restSup=false;S.restRP=true;saveUI();tickUI(true);return;}
   if(a==="warm"){S.warm=!S.warm;renderSeance();return;}
   if(a==="start"){const P=PROG[k];modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Commencer la séance"><span class="disp">COMMENCER LA SÉANCE ?</span><p>'+P.t+' · '+P.label.toUpperCase()+'<br>Le chrono de séance démarre maintenant.</p><div class="two"><button data-m="close">ANNULER</button><button class="go" data-m="start">COMMENCER</button></div></div></div>');return;}
   if(a==="toggle"){const i=+b.dataset.i;S.open[k]=(openIdx()===i)?-1:i;renderSeance();return;}
@@ -1399,7 +1406,7 @@ document.addEventListener("click",ev=>{
     const ORD=ordOf(k),po=ORD.indexOf(i),sp=supInfo(k,i);
     const nxtI=finished?ORD.slice(po+1).find(q=>!setsOf(k,q).every(y=>y.done)):null;
     const nxt=nxtI!=null?PROG[k].ex[nxtI]:null;
-    let rest=nxt?Math.max(e.p,120):e.p;S.restSup=false;
+    let rest=nxt?Math.max(e.p,120):e.p;S.restSup=false;S.restRP=false;
     const pDone=sp?setsOf(k,sp.partner).every(y=>y.done):true;
     if(sp&&!pDone){
       /* superset : on enchaîne sur l'autre exercice */
@@ -1485,7 +1492,7 @@ function tickUI(force){
   {const d=sessDur(S.cur),c=$("#clock");const t=d==null?"":clk(d);if(c&&c.textContent!==t){c.textContent=t;c.hidden=!t;}}
   if(left>0){
     const between=!!S.restNext;
-    html='<div class="r1"><div class="lft"><span class="lbl">'+(between?(S.restSup?"SUPERSET · ENCHAÎNE":"CHANGEMENT D'EXERCICE"):"REPOS ENTRE SÉRIES")+'</span><span class="t">'+mmss(left)+'</span></div><button class="b1" data-d="add">+30 S</button><button class="b2" data-d="skip">PASSER</button></div>'
+    html='<div class="r1"><div class="lft"><span class="lbl">'+(S.restRP?"PAUSE-REPOS 15 S":between?(S.restSup?"SUPERSET · ENCHAÎNE":"CHANGEMENT D'EXERCICE"):"REPOS ENTRE SÉRIES")+'</span><span class="t">'+mmss(left)+'</span></div><button class="b1" data-d="add">+30 S</button><button class="b2" data-d="skip">PASSER</button></div>'
       +(between?'<div class="nx"><b>'+(S.restSup?"⇄ ":"")+'ENSUITE →</b> '+esc(S.restNext.toUpperCase())+'</div>':'')
       +'<div class="rb"><i style="width:'+Math.round(left/Math.max(1,S.restTotal)*100)+'%"></i></div>';
     $("#dock").classList.toggle("between",between);
