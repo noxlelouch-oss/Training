@@ -175,6 +175,14 @@ a{color:inherit}
 #cut{position:fixed;left:-15%;right:-15%;top:38%;z-index:40;background:var(--tx);border-top:5px solid var(--bg);border-bottom:5px solid var(--bg);box-shadow:0 0 0 5px var(--red);padding:9px 0;display:flex;justify-content:center;align-items:center;gap:4px;pointer-events:none;animation:cut 1.8s ease-in-out both}
 #cut span{display:inline-block;font-weight:800;padding:0 6px;line-height:1.15}
 
+#dock.ding{animation:ding .6s ease-in-out 4}
+@keyframes ding{50%{background:var(--gold);color:var(--bg)}}
+.xtra{display:flex;gap:8px}
+.xtra button{flex:1;height:44px;border:1px solid var(--line2);background:transparent;color:var(--tx2);font-size:14px;font-weight:800;letter-spacing:.5px}
+.altin{height:48px;padding:0 10px;background:var(--bg);color:var(--tx);border:2px solid var(--line2);font-size:16px;font-weight:700}
+.alt3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.alt3 button{height:46px;border:2px solid var(--tx);background:var(--bg);font-family:var(--disp);font-size:14px}
+
 /* historique */
 .hfil{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .hfil button{height:36px;border:2px solid var(--line2);background:var(--row);color:var(--tx2);font-family:var(--disp);font-size:14px;letter-spacing:1px}
@@ -1041,7 +1049,8 @@ const OVR={
   6:{w:15,g:"15 · 15 · 12,5 kg comme dimanche · vise 11 partout (10 × 3)"},
   7:{w:40,g:"Garde 40 kg · vise 15 partout (12 × 3 dimanche), sans tirer avec les bras"}}}]
 };
-function ovrOf(k,i){const L=log[k]||[];if(!L.length)return null;const d=L[L.length-1].d;const arr=[].concat(OVR[k]||[]);const o=arr.find(x=>x&&x.since===d);return o&&o.ex[i]?o.ex[i]:null;}
+function ovrOf(k,i){const A=altOf(k,i);if(A){for(const d of ORDER){const q=PROG[d].ex.findIndex(e=>e.n===A.n);if(q>=0){const o=ovrIn(d,q);if(o)return o;}}return null;}return ovrIn(k,i);}
+function ovrIn(k,i){const L=(log[k]||[]).filter(e=>!(e.n&&e.n[i]));if(!L.length)return null;const d=L[L.length-1].d;const arr=[].concat(OVR[k]||[]);const o=arr.find(x=>x&&x.since===d);return o&&o.ex[i]?o.ex[i]:null;}
 
 /* Exercices remplacés : les anciennes séances gardent leur vrai nom dans l'historique.
    until = date de la première séance avec le nouvel exercice (exclue). */
@@ -1052,7 +1061,12 @@ const RENAMED={bas:{0:{per:[{until:"02/11/2026",n:"Squat barre"}],mix:{"09/11/20
  hautC:{4:{per:[{until:"20/12/2026",n:"Élévations latérales poulie"}]},0:{per:[{until:"13/12/2026",n:"Développé couché haltères"}]},2:{per:[{until:"08/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"13/12/2026",n:"Curl marteau"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"27/12/2026",n:"Extension triceps overhead"}]}},
  hautB:{1:{per:[{until:"18/12/2026",n:"Rowing haltère un bras"}]},3:{per:[{until:"27/11/2026",n:"Pull-over poulie"}]},2:{per:[{until:"07/11/2026",n:"Développé incliné haltères"},{until:"13/11/2026",n:"Développé couché, machine"}]},4:{per:[{until:"06/11/2026",n:"Développé militaire haltères"}]},6:{per:[{until:"09/09/2026",n:"Extension triceps (saisie du 08/09)"},{until:"11/12/2026",n:"Extension triceps overhead"}]},7:{per:[{until:"11/12/2026",n:"Élévations latérales poulie"}]}},
  hautA:{7:{per:[{until:"23/12/2026",n:"Pallof press poulie"}]},2:{per:[{until:"26/11/2026",n:"Tirage vertical, pronation"}]},6:{per:[{until:"26/11/2026",n:"Curl incliné haltères"}]},4:{per:[{until:"11/11/2026",n:"Écarté incliné haltères"}]},5:{per:[{until:"09/09/2026",n:"Élévations latérales (saisie du 08/09)"}]},3:{per:[{until:"23/12/2026",n:"Rowing barre"}],mix:{"26/10/2026":"Remplacé : rowing haltères poitrine appuyée (12,5×10 · 15×10 · 15×10 · 17,5×10)","04/11/2026":"Remplacé : rowing haltères poitrine appuyée (17,5 × 8 · 8 · 10)"}}}};
-function nameAt(k,i,e){const x=RENAMED[k]&&RENAMED[k][i];if(x&&e){if(x.mix&&x.mix[e.d])return x.mix[e.d];const t=parseD(e.d);for(const p of (x.per||[]))if(t<parseD(p.until))return p.n;}return PROG[k].ex[i].n;}
+/* exercice du jour : celui du programme, ou son remplaçant (choisi pour cette séance seulement) */
+function altOf(k,i){const m=(draft[k]||{})._m;return m&&m.alt&&m.alt[i]||null;}
+function exOf(k,i){const e=PROG[k].ex[i],a=altOf(k,i);return a?Object.assign({},e,{n:a.n,u:a.u,alt:1}):e;}
+function addOf(k,i){const m=(draft[k]||{})._m;return m&&m.add&&m.add[i]||0;}
+function unitAt(k,i,e){return e&&e.n&&e.n[i]?e.n[i].u:PROG[k].ex[i].u;}
+function nameAt(k,i,e){if(e&&e.n&&e.n[i])return e.n[i].n;const x=RENAMED[k]&&RENAMED[k][i];if(x&&e){if(x.mix&&x.mix[e.d])return x.mix[e.d];const t=parseD(e.d);for(const p of (x.per||[]))if(t<parseD(p.until))return p.n;}return PROG[k].ex[i].n;}
 /* séances : début, durée, ordre des exercices */
 function meta(k){if(!draft[k])draft[k]={};if(!draft[k]._m||typeof draft[k]._m!=="object")draft[k]._m={};return draft[k]._m;}
 function noteOf(k,i){const m=(draft[k]||{})._m;return m&&m.c&&m.c[i]?m.c[i]:"";}
@@ -1070,8 +1084,12 @@ function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({cur:S.cur,restEn
 /* ---------- données d'une séance ---------- */
 const filled=x=>x&&((x.w!==""&&x.w!=null)||(x.r!==""&&x.r!=null));
 function lastFor(k,i){
-  const h=log[k]||[];const n=PROG[k].ex[i].s;
+  const A=altOf(k,i),n=PROG[k].ex[i].s;
+  /* remplaçant : dernière fois où il a été fait, quelle que soit la séance */
+  if(A){for(const it of allEntries()){const q=PROG[it.k].ex.findIndex((z,y)=>nameAt(it.k,y,it.e)===A.n);if(q<0)continue;const t=setsIn(it.e,q);if(t.length){const o=t.map(x=>({w:x[0],r:x[1],lim:false,x:x[2]}));o.length=Math.max(o.length,n);return o;}}return [];}
+  const h=log[k]||[];
   for(let q=h.length-1;q>=0;q--){
+    if(h[q].n&&h[q].n[i])continue;
     const out=[];let any=false;
     for(let j=1;j<=6;j++){const x=h[q].v&&h[q].v[i+"_"+j];if(filled(x)&&x.r!==""&&x.r!=null){out[j-1]={w:num(x.w)||0,r:num(x.r)||0,lim:!!x.lim,x:num(x.x)||0};any=true;}}
     if(any){if(nameAt(k,i,h[q])!==PROG[k].ex[i].n)return [];out.length=Math.max(out.length,n);return out;}
@@ -1079,10 +1097,10 @@ function lastFor(k,i){
   return [];
 }
 function setsOf(k,i){
-  const e=PROG[k].ex[i],L=lastFor(k,i),d=(draft[k]||{});
+  const e=exOf(k,i),L=lastFor(k,i),d=(draft[k]||{});
   const fb=L.filter(Boolean);const lastAny=fb[fb.length-1]||null;const ov0=ovrOf(k,i),aw=ov0?null:autoW(k,i),ov=ov0||(aw!=null?{w:aw}:null);
   const out=[],TR=targetOf(k,i).r;
-  for(let j=1;j<=e.s;j++){
+  for(let j=1;j<=Math.min(6,e.s+addOf(k,i));j++){
     const key=i+"_"+j,dv=d[key],l=L[j-1]||null,base=l||lastAny,pre=ov&&ov.w!=null?{w:ov.w,r:base?base.r:null}:base;
     out.push({key,j,
       w:dv&&dv.w!==""&&dv.w!=null?dv.w:(pre?fr(pre.w):""),
@@ -1105,7 +1123,7 @@ function setTxt(w,r,u,x){
 }
 /* charge à proposer d'office quand l'objectif dit de monter (ou de baisser l'assistance) */
 function autoW(k,i){
-  const e=PROG[k].ex[i],U=UNIT[e.u],L=lastFor(k,i).filter(Boolean);
+  const e=exOf(k,i),U=UNIT[e.u],L=lastFor(k,i).filter(Boolean);
   if(!L.length||U.timed||U.machine||U.load)return null;
   const m=String(e.r).match(/(\d+)(?:-(\d+))?/);const hi=m?+(m[2]||m[1]):10;
   if(!L.every(s=>s.r>=hi)||L.some(s=>s.lim))return null;
@@ -1115,7 +1133,7 @@ function autoW(k,i){
 /* cible chiffrée : {w,r:[reps par série],g:consigne courte} */
 function targetOf(k,i){
   const ov=ovrOf(k,i);if(ov)return{w:ov.w,r:ov.r||null,g:ov.g||""};
-  const e=PROG[k].ex[i],U=UNIT[e.u],L=lastFor(k,i).filter(Boolean),txt=goalOf(k,i);
+  const e=exOf(k,i),U=UNIT[e.u],L=lastFor(k,i).filter(Boolean),txt=goalOf(k,i);
   if(!L.length)return{w:null,r:null,g:txt};
   const m=txt.match(/[Vv]ise (\d+)/),aw=autoW(k,i),ws=L.map(s=>s.w),W=aw!=null?aw:U.inv?Math.min(...ws):Math.max(...ws);
   if(!m||(U.machine&&/palier/.test(txt)))return{w:null,r:m?Array(e.s).fill(+m[1]):null,g:txt};
@@ -1128,8 +1146,8 @@ function targetTxt(T,u){
   return T.w==null?R+" reps":fr(T.w)+" "+U.tag+" × "+R;
 }
 function goalOf(k,i){
-  const ov=ovrOf(k,i);if(ov)return ov.r?targetTxt(ov,PROG[k].ex[i].u)+(ov.g?" · "+ov.g:""):ov.g;
-  const e=PROG[k].ex[i],U=UNIT[e.u],L=lastFor(k,i).filter(Boolean);
+  const ov=ovrOf(k,i);if(ov)return ov.r?targetTxt(ov,exOf(k,i).u)+(ov.g?" · "+ov.g:""):ov.g;
+  const e=exOf(k,i),U=UNIT[e.u],L=lastFor(k,i).filter(Boolean);
   const m=String(e.r).match(/(\d+)(?:-(\d+))?/);const lo=m?+m[1]:8,hi=m?+(m[2]||m[1]):10;
   if(!L.length)return"Première fois : trouve ta charge de travail";
   const ws=L.map(s=>s.w);const W=U.inv?Math.min(...ws):Math.max(...ws);
@@ -1163,7 +1181,7 @@ const ordOf=k=>PROG[k].ord||PROG[k].ex.map((x,i)=>i);
 function supInfo(k,i){
   const e=PROG[k].ex[i];if(e.sup==null)return null;
   const o=ordOf(k),first=o.indexOf(i)<o.indexOf(e.sup);
-  return{partner:e.sup,first,name:PROG[k].ex[e.sup].n};
+  return{partner:e.sup,first,name:exOf(k,e.sup).n};
 }
 
 /* ---------- progression d'un exercice (toutes séances confondues) ---------- */
@@ -1231,9 +1249,9 @@ const MUSC={
 function weekVol(){
   const end=new Date();end.setHours(23,59,59,999);const start=new Date(end.getTime()-7*864e5+1);
   const v={};MG.forEach(g=>v[g]=0);
-  const addS=(n,c)=>{const m=MUSC[n];if(!m)return;Object.keys(m).forEach(g=>v[g]+=m[g]*c);};
-  ORDER.forEach(k=>(log[k]||[]).forEach(e=>{const t=parseD(e.d);if(t<start||t>end)return;PROG[k].ex.forEach((z,q)=>{const c=setsIn(e,q).length;if(c)addS(nameAt(k,q,e),c);});}));
-  ORDER.forEach(k=>{const d=draft[k]||{};PROG[k].ex.forEach((z,q)=>{let c=0;for(let j=1;j<=6;j++){const x=d[q+"_"+j];if(x&&x.ok)c++;}if(c)addS(z.n,c);});});
+  const addS=(n,c,f)=>{const m=MUSC[n]||MUSC[f];if(!m)return;Object.keys(m).forEach(g=>v[g]+=m[g]*c);};
+  ORDER.forEach(k=>(log[k]||[]).forEach(e=>{const t=parseD(e.d);if(t<start||t>end)return;PROG[k].ex.forEach((z,q)=>{const c=setsIn(e,q).length;if(c)addS(nameAt(k,q,e),c,z.n);});}));
+  ORDER.forEach(k=>{const d=draft[k]||{};PROG[k].ex.forEach((z,q)=>{let c=0;for(let j=1;j<=6;j++){const x=d[q+"_"+j];if(x&&x.ok)c++;}if(c)addS(exOf(k,q).n,c,z.n);});});
   return v;
 }
 function volHtml(){
@@ -1298,7 +1316,7 @@ function renderSeance(){
   h+='</section>';
   const ORD=ordOf(k),first=ORD[0];
   ORD.forEach((i,pos)=>{
-    const e=P.ex[i],U=UNIT[e.u],ss=setsOf(k,i),dn=ss.filter(s=>s.done).length,full=dn===ss.length;
+    const e=exOf(k,i),U=UNIT[e.u],ss=setsOf(k,i),dn=ss.filter(s=>s.done).length,full=dn===ss.length;
     const meta=e.s+" × "+e.r+" · "+U.short;
     const sp=supInfo(k,i),tr=trendOf(e.n,e.u);
     if(i!==oi){
@@ -1306,7 +1324,7 @@ function renderSeance(){
       return;
     }
     const ed=S.edit&&S.edit.k===k&&S.edit.i===i?S.edit.j:-1;let act=ed;if(act<0)for(let j=0;j<ss.length;j++){if(!ss[j].done){act=j;break;}}
-    h+='<section class="card'+(sp?" sup":"")+'"><div class="chead"><button class="ttl" data-a="toggle" data-i="'+i+'"><span class="kick">EXERCICE '+(pos+1)+' / '+P.ex.length+(sp?' · ⇄ SUPERSET':'')+'</span><span class="nm">'+esc(e.n.toUpperCase())+'</span><span class="mt">'+esc(e.s+" × "+e.r)+' · repos '+mmss(e.p)+'</span></button>'
+    h+='<section class="card'+(sp?" sup":"")+'"><div class="chead"><button class="ttl" data-a="toggle" data-i="'+i+'"><span class="kick">EXERCICE '+(pos+1)+' / '+P.ex.length+(sp?' · ⇄ SUPERSET':'')+(e.alt?' · REMPLAÇANT':'')+'</span><span class="nm">'+esc(e.n.toUpperCase())+'</span><span class="mt">'+esc(e.s+" × "+e.r)+' · repos '+mmss(e.p)+'</span></button>'
       +'<a class="sq" href="'+esc(videoUrl(e.n))+'" target="_blank" rel="noopener" aria-label="Voir la vidéo"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg></a>'
       +'<button class="sq note'+(noteOf(k,i)?' on':'')+'" data-a="note" data-i="'+i+'" aria-label="'+(noteOf(k,i)?'Modifier le commentaire':'Ajouter un commentaire')+'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></button>'
       +'<button class="sq" data-a="tech" data-i="'+i+'" aria-label="Muscles et technique"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v5h1"/></svg></button></div>'
@@ -1324,19 +1342,22 @@ function renderSeance(){
         h+='<div class="sdone"><span class="sn">S'+(j+1)+'</span><span class="v">'+esc(setTxt(wv||0,rv||0,e.u,s.x))+(U.tag?' <small>'+U.tag+'</small>':'')+'</span>'+(dv0(k,i,j).pr?'<span class="rec">🏆 RECORD</span>':c.up?'<span class="better2">▲ MIEUX</span>':'')+(s.lim?'<span class="limt">LIMITE</span>':'')
           +'<button class="edit" data-a="undo" data-i="'+i+'" data-j="'+j+'" aria-label="Modifier la série '+(j+1)+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5l4 4L7 21H3v-4z"/></svg></button></div>';
       }else if(j===act){
-        h+='<div class="sact" data-i="'+i+'" data-j="'+j+'"><div class="hd"><b>'+(j===ed?'CORRIGER S':'SÉRIE ')+(j+1)+(s.t!=null&&j!==ed?' <em>VISE '+s.t+(U.timed?' S':'')+'</em>':'')+(e.rp&&j===ss.length-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</b><span>dernière fois : '+esc(lt)+'</span></div>'+'<div class="fields">'
+        h+='<div class="sact" data-i="'+i+'" data-j="'+j+'"><div class="hd"><b>'+(j===ed?'CORRIGER S':'SÉRIE ')+(j+1)+(s.t!=null&&j!==ed?' <em>VISE '+s.t+(U.timed?' S':'')+'</em>':'')+(e.rp&&j===e.s-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</b><span>dernière fois : '+esc(lt)+'</span></div>'+'<div class="fields">'
           +'<label><span>'+U.w+'</span><div class="stp'+(c.wUp?" up":"")+'" data-f="w"><button class="mi" data-a="step" data-f="w" data-d="-1" aria-label="Diminuer">−</button><input data-f="w" inputmode="decimal" autocomplete="off" value="'+esc(String(s.w).replace(".",","))+'" aria-label="'+U.w+' série '+(j+1)+'"><button class="pl" data-a="step" data-f="w" data-d="1" aria-label="Augmenter">+</button></div></label>'
           +'<label><span>'+U.r+'</span><div class="stp'+(c.rUp?" up":"")+'" data-f="r"><button class="mi" data-a="step" data-f="r" data-d="-1" aria-label="Diminuer">−</button><input data-f="r" inputmode="decimal" autocomplete="off" value="'+esc(String(s.r).replace(".",","))+'" aria-label="'+U.r+' série '+(j+1)+'"><button class="pl" data-a="step" data-f="r" data-d="1" aria-label="Augmenter">+</button></div></label>'
           +'</div>'+'<div class="better"'+(c.up?"":" hidden")+'>▲ MIEUX QUE LA DERNIÈRE FOIS</div>'
-          +(e.rp&&j===ss.length-1
+          +(e.rp&&j===e.s-1
             ?'<div class="fields rpx"><button class="rp15" data-a="rp15">LANCER LA PAUSE 15 S</button>'+'<button class="lim'+(s.lim?" on":"")+'" data-a="lim" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+s.lim+'"><span>'+(s.lim?"✓ ":"")+'LIMITE</span><small>c\'était mon max</small></button>'+'</div>'
              +'<div class="fields rpx"><span class="rpl">APRÈS LA PAUSE :<br>2-3 REPS EN PLUS</span>'+'<label><div class="stp" data-f="x"><button class="mi" data-a="step" data-f="x" data-d="-1" aria-label="Diminuer">−</button><input data-f="x" inputmode="numeric" autocomplete="off" value="'+esc(s.x||"0")+'" aria-label="Reps après la pause"><button class="pl" data-a="step" data-f="x" data-d="1" aria-label="Augmenter">+</button></div></label>'+'</div>'
              +'<div class="vrow">'+'<button class="valid" data-a="valid" data-i="'+i+'" data-j="'+j+'">'+(j===ed?'ENREGISTRER':'VALIDER')+'</button>'+'</div>'
             :'<div class="vrow">'+'<button class="lim'+(s.lim?" on":"")+'" data-a="lim" data-i="'+i+'" data-j="'+j+'" aria-pressed="'+s.lim+'"><span>'+(s.lim?"✓ ":"")+'LIMITE</span><small>c\'était mon max</small></button>'+'<button class="valid" data-a="valid" data-i="'+i+'" data-j="'+j+'">'+(j===ed?'ENREGISTRER':'VALIDER')+'</button>'+'</div>')+'</div>';
       }else{
-        h+='<div class="spend"><span class="sn">S'+(j+1)+'</span><span>dernière fois : '+esc(lt)+'</span>'+(e.rp&&j===ss.length-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</div>';
+        h+='<div class="spend"><span class="sn">S'+(j+1)+'</span><span>dernière fois : '+esc(lt)+'</span>'+(e.rp&&j===e.s-1?'<span class="rptag">PAUSE-REPOS</span>':'')+'</div>';
       }
     });
+    {const ad=addOf(k,i),lastOpen=ad>0&&!ss[ss.length-1].done;
+      h+='<div class="xtra">'+(lastOpen?'<button data-a="sub" data-i="'+i+'">− SÉRIE</button>':ss.length<6?'<button data-a="add" data-i="'+i+'">+ SÉRIE</button>':'')
+        +(!dn?'<button data-a="'+(e.alt?'unalt':'alt')+'" data-i="'+i+'">'+(e.alt?'REVENIR À L\'EXERCICE PRÉVU':'REMPLACER…')+'</button>':'')+'</div>';}
     h+='</section>';
   });
   h+='<button class="finish" data-a="askFinish">TERMINER LA SÉANCE</button>';
@@ -1357,7 +1378,7 @@ function storeField(i,j,f,val){
   clearTimeout(window.__dt);window.__dt=setTimeout(saveDraft,300);
 }
 function refreshActive(box){
-  const i=+box.dataset.i,j=+box.dataset.j,e=PROG[S.cur].ex[i],U=UNIT[e.u],s=setsOf(S.cur,i)[j];
+  const i=+box.dataset.i,j=+box.dataset.j,e=exOf(S.cur,i),U=UNIT[e.u],s=setsOf(S.cur,i)[j];
   const c=cmp(num(s.w),num(s.r),s.lw,s.lr,U.inv);
   box.querySelector('.stp[data-f="w"]').classList.toggle("up",c.wUp);
   box.querySelector('.stp[data-f="r"]').classList.toggle("up",c.rUp);
@@ -1426,11 +1447,17 @@ document.addEventListener("click",ev=>{
   if(a==="warm"){S.warm=!S.warm;renderSeance();return;}
   if(a==="start"){const P=PROG[k];modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Commencer la séance"><span class="disp">COMMENCER LA SÉANCE ?</span><p>'+P.t+' · '+P.label.toUpperCase()+'<br>Le chrono de séance démarre maintenant.</p><div class="two"><button data-m="close">ANNULER</button><button class="go" data-m="start">COMMENCER</button></div></div></div>');return;}
   if(a==="toggle"){const i=+b.dataset.i;S.open[k]=(openIdx()===i)?-1:i;S.edit=null;renderSeance();tickUI(true);if(S.open[k]===i)showCard(true);return;}
-  if(a==="tech"){showTech(PROG[k].ex[+b.dataset.i].n);return;}
-  if(a==="prog"){const e=PROG[k].ex[+b.dataset.i];showProg(e.n,e.u);return;}
-  if(a==="note"){const i=+b.dataset.i,cur=noteOf(k,i);modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Commentaire"><span class="disp">COMMENTAIRE</span><p>'+esc(PROG[k].ex[i].n.toUpperCase())+'</p><textarea id="noteTxt" class="notearea" maxlength="500" placeholder="Machine prise, douleur, sensation, charge réelle…">'+esc(cur)+'</textarea><div class="two"><button data-m="close">ANNULER</button><button class="go" data-m="noteSave" data-i="'+i+'">ENREGISTRER</button></div>'+(cur?'<button class="ghost dark" data-m="noteDel" data-i="'+i+'">Effacer le commentaire</button>':'')+'</div></div>');setTimeout(()=>{const t=$("#noteTxt");if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}},60);return;}
+  if(a==="add"||a==="sub"){const i=+b.dataset.i,m=meta(k);if(!m.add)m.add={};
+    if(a==="sub")delete draft[k][i+"_"+setsOf(k,i).length];
+    m.add[i]=Math.max(0,(m.add[i]||0)+(a==="add"?1:-1));
+    if(a==="add"){const z=setsOf(k,i),l=z[z.length-2];if(l&&l.w!==""&&l.r!=="")setDraft(i,z.length-1,{w:norm(l.w),r:norm(l.r)});}S.open[k]=i;S.edit=null;if(a==="add")S.restNext="";saveDraft();saveUI();renderSeance();tickUI(true);showCard(false);return;}
+  if(a==="alt"){showAlt(k,+b.dataset.i);return;}
+  if(a==="unalt"){setAlt(k,+b.dataset.i,null);return;}
+  if(a==="tech"){showTech(exOf(k,+b.dataset.i).n);return;}
+  if(a==="prog"){const e=exOf(k,+b.dataset.i);showProg(e.n,e.u);return;}
+  if(a==="note"){const i=+b.dataset.i,cur=noteOf(k,i);modal('<div class="veil center"><div class="dlg" role="dialog" aria-label="Commentaire"><span class="disp">COMMENTAIRE</span><p>'+esc(exOf(k,i).n.toUpperCase())+'</p><textarea id="noteTxt" class="notearea" maxlength="500" placeholder="Machine prise, douleur, sensation, charge réelle…">'+esc(cur)+'</textarea><div class="two"><button data-m="close">ANNULER</button><button class="go" data-m="noteSave" data-i="'+i+'">ENREGISTRER</button></div>'+(cur?'<button class="ghost dark" data-m="noteDel" data-i="'+i+'">Effacer le commentaire</button>':'')+'</div></div>');setTimeout(()=>{const t=$("#noteTxt");if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length);}},60);return;}
   if(a==="step"){
-    const box=b.closest(".sact"),i=+box.dataset.i,j=+box.dataset.j,e=PROG[k].ex[i],U=UNIT[e.u],f=b.dataset.f,d=+b.dataset.d;
+    const box=b.closest(".sact"),i=+box.dataset.i,j=+box.dataset.j,e=exOf(k,i),U=UNIT[e.u],f=b.dataset.f,d=+b.dataset.d;
     const inp=box.querySelector('input[data-f="'+f+'"]');const v=num(inp.value)||0;
     const CR=f==="w"&&CRANS[e.n],cn=CR?(d>0?CR.find(x=>x>v+.01):CR.slice().reverse().find(x=>x<v-.01)):null;
     const nv=cn!=null?cn:Math.max(0,f==="w"?v+d*U.inc:f==="x"?v+d:v+d*(U.ri||1));
@@ -1438,7 +1465,7 @@ document.addEventListener("click",ev=>{
   }
   if(a==="valid"){
     if(Date.now()-(S.vAt||0)<600)return; /* double tap */
-    const i=+b.dataset.i,j=+b.dataset.j,e=PROG[k].ex[i],U=UNIT[e.u],fix=!!(S.edit&&S.edit.k===k&&S.edit.i===i&&S.edit.j===j);
+    const i=+b.dataset.i,j=+b.dataset.j,e=exOf(k,i),U=UNIT[e.u],fix=!!(S.edit&&S.edit.k===k&&S.edit.i===i&&S.edit.j===j);
     const box=b.closest(".sact");
     const w=norm(box.querySelector('input[data-f="w"]').value)||"0",r=norm(box.querySelector('input[data-f="r"]').value);
     if(r===""){box.querySelector('input[data-f="r"]').focus();return;}
@@ -1457,7 +1484,7 @@ document.addEventListener("click",ev=>{
     const finished=setsOf(k,i).every(x=>x.done);
     const sp=supInfo(k,i),au=dayStats(k).auto;
     const nxtI=finished&&au>=0?au:null;
-    const nxt=nxtI!=null?PROG[k].ex[nxtI]:null;
+    const nxt=nxtI!=null?exOf(k,nxtI):null;
     let rest=nxt?Math.max(e.p,120):e.p;S.restSup=false;S.restRP=false;
     const pDone=sp?setsOf(k,sp.partner).every(y=>y.done):true;
     if(sp&&!pDone){
@@ -1483,7 +1510,7 @@ document.addEventListener("click",ev=>{
 function recapOf(k,entry){
   const R={pr:[],up:[],flat:[],down:[],stag:[]};
   PROG[k].ex.forEach((ex,i)=>{
-    const ss=setsIn(entry,i);if(!ss.length)return;const n=ex.n,u=ex.u,H=exHist(n,u);
+    const ss=setsIn(entry,i);if(!ss.length)return;const n=nameAt(k,i,entry),u=unitAt(k,i,entry),H=exHist(n,u);
     const me=H.filter(x=>x.e===entry)[0],prev=H.filter(x=>x.e!==entry&&parseD(x.d)<=parseD(entry.d));
     if(!me)return;
     if(!prev.length){R.flat.push(n+" (1re fois)");return;}
@@ -1509,6 +1536,7 @@ function finish(){
   if(dur!=null)entry.t=Math.round(dur);
   if(Array.isArray(mm.ord)&&mm.ord.length)entry.o=mm.ord.slice();
   if(mm.c&&Object.keys(mm.c).length)entry.c=Object.assign({},mm.c);
+  {const n={};PROG[k].ex.forEach((e,i)=>{const a=altOf(k,i);if(a&&setsIn(entry,i).length)n[i]={n:a.n,u:a.u};});if(Object.keys(n).length)entry.n=n;}
   log[k]=(log[k]||[]).concat([entry]).slice(-300);
   if(!writeLog()){log[k].pop();closeModal();showData("Le navigateur refuse d'enregistrer. Copie tes données ci-dessous avant de fermer.");return;}
   draft[k]={};saveDraft();S.open[k]=null;S.edit=null;S.lastK=k;S.restEnd=0;S.restNext="";
@@ -1528,14 +1556,14 @@ let lastFace="",lastBubble="",lastDock="";
 /* l'exercice réellement ouvert et la série à faire */
 function curSet(){
   const k=S.cur,oi=openIdx(),i=oi>=0?oi:dayStats(k).auto;if(i<0)return null;
-  const e=PROG[k].ex[i],U=UNIT[e.u],s=setsOf(k,i).find(x=>!x.done);if(!s)return{n:e.n};
-  return{n:e.n,s:s.j,t:U.timed||U.load?setTxt(num(s.w)||0,num(s.r)||0,e.u):(String(s.w)===""?"":fr(num(s.w))+" "+U.tag+" × ")+fr(num(s.r)||0)};
+  const e=exOf(k,i),U=UNIT[e.u],s=setsOf(k,i).find(x=>!x.done);if(!s)return{n:e.n};
+  return{n:e.n,s:s.j,t:String(s.r)===""?e.n:U.timed||U.load?setTxt(num(s.w)||0,num(s.r)||0,e.u):(String(s.w)===""?"":fr(num(s.w))+" "+U.tag+" × ")+fr(num(s.r)||0)};
 }
 function tickUI(force){
   if(S.screen!=="seance"){$("#fox").hidden=true;$("#bubble").hidden=true;$("#dock").hidden=true;return;}
   $("#fox").hidden=false;$("#dock").hidden=false;
   const now=Date.now(),left=Math.max(0,Math.ceil((S.restEnd-now)/1000));
-  if(S.restEnd&&left===0&&S.__wasRest){S.__wasRest=false;try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}}
+  if(S.restEnd&&left===0&&S.__wasRest){S.__wasRest=false;const dk=$("#dock");dk.classList.add("ding");setTimeout(()=>dk.classList.remove("ding"),2400);try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}}
   if(left>0)S.__wasRest=true;
   const tipOn=S.tip&&now-S.tipAt<3500&&S.tipAt>=S.ev.at;
   let key=null;if(tipOn)key="tip";else if(now-S.ev.at<4500)key=S.ev.k;else if(left>0)key="watch";
@@ -1554,7 +1582,7 @@ function tickUI(force){
       +'<div class="rb"><i style="width:'+Math.round(left/Math.max(1,S.restTotal)*100)+'%"></i></div>';
     $("#dock").classList.toggle("between",between);
   }else{
-    html='<div class="ready"><span class="tag">PRÊT</span><span>'+(!st.d&&!sessDur(S.cur)?"Touche COMMENCER pour lancer":st.auto<0?"Tout est fait · termine la séance":cu&&cu.s?"<b>S"+cu.s+" · "+esc(cu.t)+"</b> "+esc(cu.n):"Prochaine : "+esc(PROG[S.cur].ex[st.auto].n))+'</span></div>';
+    html='<div class="ready"><span class="tag">PRÊT</span><span>'+(!st.d&&!sessDur(S.cur)?"Touche COMMENCER pour lancer":st.auto<0?"Tout est fait · termine la séance":cu&&cu.s?"<b>S"+cu.s+" · "+esc(cu.t)+"</b> "+esc(cu.n):"Prochaine : "+esc(exOf(S.cur,st.auto).n))+'</span></div>';
     $("#dock").classList.remove("between");
   }
   if(html!==lastDock){$("#dock").innerHTML=html;lastDock=html;}
@@ -1603,6 +1631,8 @@ $("#layer").addEventListener("click",ev=>{
   if(m==="noteSave"||m==="noteDel")saveNote(+b.dataset.i,m==="noteDel"?"":$("#noteTxt").value);
   if(m==="copyNow")copyTxt(JSON.stringify(log)).then(()=>{b.textContent="✓ COPIÉ, COLLE-LE DANS LE CHAT";}).catch(()=>showData("Copie automatique impossible : copie le texte ci-dessous."));
   if(m==="restore")showRestore();
+  if(m==="altPick"){const x=altCur[+b.dataset.q];setAlt(S.cur,+b.dataset.i,{n:x[0],u:x[1]});}
+  if(m==="altFree"){const t=$("#altTxt"),v=t.value.trim();if(!v){t.focus();return;}setAlt(S.cur,+b.dataset.i,{n:v.charAt(0).toUpperCase()+v.slice(1),u:b.dataset.u});}
   if(m==="saveOld"){const d=S.defK;S.cur=b.dataset.k;finish();S.cur=d;renderSeance();}
   if(m==="cancelDo"){const k=S.cur;S.edit=null;draft[k]={};saveDraft();S.open[k]=null;closeModal();wakeOff();renderSeance();tickUI(true);window.scrollTo({top:0});toast("Séance annulée.");}
   if(m==="start"){const k=S.cur,mt=meta(k);mt.t0=Date.now();mt.last=0;mt.ord=[];saveDraft();closeModal();fire("start");wakeOn();renderSeance();tickUI(true);}
@@ -1628,6 +1658,26 @@ function showDays(){
     +ORDER.map(k=>{const P=PROG[k],h=log[k]||[],st=dayStats(k),last=h.length?h[h.length-1].d:"—";
       return'<button class="opt'+(k===S.cur?" on":"")+'" data-m="day" data-k="'+k+'"><span class="k">'+KDAY[k]+'</span><span class="m"><b>'+P.t+' · '+P.label.toUpperCase()+'</b><span>'+P.ex.length+' exercices · dernière fois '+last+(st.d?" · en cours "+st.d+"/"+st.t:"")+'</span></span></button>';}).join("")
     +'</div></div>');
+}
+/* ---------- remplacer un exercice pour aujourd'hui ---------- */
+const OTHERS=[["Développé couché haltères","haltère"],["Développé militaire haltères","haltère"],["Écarté incliné haltères","haltère"],["Rowing haltère un bras","haltère"],["Rowing barre","côté"],["Pull-over poulie","total"],["Curl incliné haltères","haltère"],["Curl marteau","haltère"],["Extension triceps overhead","total"],["Fente statique haltères","haltère"]];
+function altList(k,i){
+  const me=PROG[k].ex[i].n,M=MUSC[me]||{},today=PROG[k].ex.map((e,q)=>exOf(k,q).n),seen={},out=[];
+  ORDER.forEach(d=>PROG[d].ex.forEach(e=>out.push([e.n,e.u])));
+  return out.concat(OTHERS).filter(x=>{if(seen[x[0]]||today.indexOf(x[0])>=0)return false;seen[x[0]]=1;const m=MUSC[x[0]];return m&&Object.keys(M).some(g=>M[g]===1&&m[g]===1);});
+}
+function setAlt(k,i,a){
+  const m=meta(k);if(!m.alt)m.alt={};if(a)m.alt[i]=a;else delete m.alt[i];
+  for(let j=1;j<=6;j++)delete draft[k][i+"_"+j];
+  S.open[k]=i;S.edit=null;saveDraft();closeModal();renderSeance();tickUI(true);showCard(true);
+}
+let altCur=[];
+function showAlt(k,i){
+  altCur=altList(k,i);
+  modal('<div class="veil"><div class="sheet" role="dialog" aria-label="Remplacer"><div class="sh"><div style="display:flex;flex-direction:column;gap:2px"><span class="lab">AUJOURD\'HUI SEULEMENT, REMPLACER</span><span class="disp">'+esc(PROG[k].ex[i].n.toUpperCase())+'</span></div><button class="x" data-m="close" aria-label="Fermer">✕</button></div>'
+    +altCur.map((x,q)=>'<button class="opt" data-m="altPick" data-i="'+i+'" data-q="'+q+'"><span class="m"><b>'+esc(x[0].toUpperCase())+'</b><span>'+esc(UNIT[x[1]].short)+'</span></span></button>').join("")
+    +'<span class="lab">AUTRE EXERCICE</span><input id="altTxt" class="altin" maxlength="60" autocomplete="off" placeholder="Nom de l\'exercice ou de la machine"><p class="note" style="margin:0">Puis touche la façon dont tu notes le poids :</p>'
+    +'<div class="alt3">'+[["côté","PAR CÔTÉ"],["total","AU TOTAL"],["haltère","PAR HALTÈRE"]].map(u=>'<button data-m="altFree" data-i="'+i+'" data-u="'+u[0]+'">'+u[1]+'</button>').join("")+'</div></div></div>');
 }
 function showTech(n){
   const I=INFO[n]||{d:"",m:"",t:[],x:""};
@@ -1670,7 +1720,7 @@ function prevOf(it){const h=log[it.k]||[];for(let q=h.indexOf(it.e)-1;q>=0;q--){
 function setsIn(e,i){const o=[];for(let j=1;j<=6;j++){const x=e.v&&e.v[i+"_"+j];if(filled(x))o.push([num(x.w)||0,num(x.r)||0,num(x.x)||0]);}return o;}
 function nUp(it){
   const p=prevOf(it);if(!p)return 0;let n=0;
-  PROG[it.k].ex.forEach((ex,i)=>{const U=UNIT[ex.u];if(nameAt(it.k,i,p)!==nameAt(it.k,i,it.e))return;for(let j=1;j<=6;j++){const a=it.e.v[i+"_"+j],b=p.v[i+"_"+j];if(filled(a)&&filled(b)&&cmp(num(a.w)||0,num(a.r)||0,num(b.w)||0,num(b.r)||0,U.inv).up)n++;}});
+  PROG[it.k].ex.forEach((ex,i)=>{const U=UNIT[unitAt(it.k,i,it.e)];if(nameAt(it.k,i,p)!==nameAt(it.k,i,it.e))return;for(let j=1;j<=6;j++){const a=it.e.v[i+"_"+j],b=p.v[i+"_"+j];if(filled(a)&&filled(b)&&cmp(num(a.w)||0,num(a.r)||0,num(b.w)||0,num(b.r)||0,U.inv).up)n++;}});
   return n;
 }
 function renderHist(){
@@ -1699,9 +1749,9 @@ function renderDet(){
   $("#detTitle").textContent=P.t+" · "+P.label.toUpperCase();
   $("#detDate").textContent=WD[dt.getDay()]+" "+dt.getDate()+" "+MO[dt.getMonth()]+" "+dt.getFullYear()+(it.e.t?" · "+fmtDur(it.e.t).toUpperCase():"");
   let up=0,rows="";
-  ordOf(it.k).forEach(i=>{const ex=P.ex[i];
+  ordOf(it.k).forEach(i=>{const ex=Object.assign({},P.ex[i],{u:unitAt(it.k,i,it.e)});
     const U=UNIT[ex.u],ss=setsIn(it.e,i);if(!ss.length)return;
-    const same=p&&nameAt(it.k,i,p)===nameAt(it.k,i,it.e);const ps=same?setsIn(p,i):[],b=best(ss,U.inv),pb=best(ps,U.inv);
+    const hh=log[it.k]||[];let ps=[];for(let q=hh.indexOf(it.e)-1;q>=0;q--)if(nameAt(it.k,i,hh[q])===nameAt(it.k,i,it.e)&&setsIn(hh[q],i).length){ps=setsIn(hh[q],i);break;}const b=best(ss,U.inv),pb=best(ps,U.inv);
     let badge="NOUVEAU",bs="background:#262626;color:var(--tx2)",edge="var(--line2)";
     if(pb){const c=cmp(b[0],b[1],pb[0],pb[1],U.inv);
       if(c.up){badge="▲ PROGRÈS";bs="background:var(--gold);color:var(--bg)";edge="var(--gold)";up++;}
@@ -1714,7 +1764,7 @@ function renderDet(){
     if(vals.length>=2){const mn=Math.min(...vals),mx=Math.max(...vals),rg=mx-mn||1;let lx=0,ly=0;
       const pts=vals.map((v,z)=>{const x=3+z*(70/(vals.length-1)),y=22-((v-mn)/rg)*18;lx=x.toFixed(1);ly=y.toFixed(1);return lx+","+ly;}).join(" ");
       sp='<svg width="76" height="26" viewBox="0 0 76 26" aria-label="Progression sur '+vals.length+' séances" style="flex:0 0 auto"><polyline points="'+pts+'" fill="none" stroke="#D8B24A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+lx+'" cy="'+ly+'" r="3" fill="#D8B24A"/></svg>';}
-    rows+='<div class="dex" data-p="'+esc(exN)+'" data-u="'+ex.u+'" style="border-left-color:'+edge+'"><div class="l1"><b>'+esc(exN.toUpperCase())+'</b>'+(pos&&pos!==plan?'<span class="badge ord">FAIT EN '+pos+(pos===1?'ER':'E')+'</span>':'')+'<span class="badge" style="'+bs+'">'+badge+'</span></div><div class="l2"><span>'+ss.map(s=>esc(setTxt(s[0],s[1],ex.u,s[2]))).join(" · ")+'</span>'+sp+'</div><small>'+esc(U.short)+' · avant : '+(ps.length?ps.map(s=>esc(setTxt(s[0],s[1],ex.u,s[2]))).join(" · "):"—")+'</small>'+(it.e.c&&it.e.c[i]?'<p class="dnote"><b>NOTE</b>'+esc(it.e.c[i])+'</p>':'')+'</div>';
+    rows+='<div class="dex" data-p="'+esc(exN)+'" data-u="'+ex.u+'" style="border-left-color:'+edge+'"><div class="l1"><b>'+esc(exN.toUpperCase())+'</b>'+(it.e.n&&it.e.n[i]?'<span class="badge ord">REMPLACE '+esc(P.ex[i].n.split(",")[0].toUpperCase())+'</span>':'')+(pos&&pos!==plan?'<span class="badge ord">FAIT EN '+pos+(pos===1?'ER':'E')+'</span>':'')+'<span class="badge" style="'+bs+'">'+badge+'</span></div><div class="l2"><span>'+ss.map(s=>esc(setTxt(s[0],s[1],ex.u,s[2]))).join(" · ")+'</span>'+sp+'</div><small>'+esc(U.short)+' · avant : '+(ps.length?ps.map(s=>esc(setTxt(s[0],s[1],ex.u,s[2]))).join(" · "):"—")+'</small>'+(it.e.c&&it.e.c[i]?'<p class="dnote"><b>NOTE</b>'+esc(it.e.c[i])+'</p>':'')+'</div>';
   });
   const pdt=p?parseD(p.d):null;
   $("#dlist").innerHTML='<div class="stats"><div><b>'+Object.values(it.e.v||{}).filter(filled).length+'</b><span>SÉRIES</span></div><div><b style="color:var(--gold)">'+up+'</b><span>EN PROGRÈS</span></div><div><b>'+(pdt?pdt.getDate()+" "+MO[pdt.getMonth()]:"—")+'</b><span>COMPARÉ À</span></div></div>'
