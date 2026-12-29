@@ -151,7 +151,7 @@ a{color:inherit}
 
 /* renard + bulle + chrono */
 #bubble{position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top));z-index:60;pointer-events:none;width:max-content;max-width:calc(100vw - 24px);background:var(--tx);color:var(--bg);border:2px solid var(--bg);box-shadow:3px 3px 0 var(--red);padding:10px 14px;font-size:16px;font-weight:800;line-height:1.2}
-#fox{flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+#fox{flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:0;background:transparent;padding:0}
 #fox img{height:42px;width:auto}
 #dock{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:32;max-width:504px;margin:0 auto;background:var(--bg);color:var(--tx);border:2px solid var(--tx);box-shadow:0 -6px 20px rgba(0,0,0,.6),3px 3px 0 var(--red);padding:6px 8px 6px 10px;display:flex;flex-direction:column;gap:5px}
 #dock.between{background:var(--tx);color:var(--bg);border-color:var(--bg)}
@@ -308,7 +308,7 @@ textarea{width:100%;height:110px;background:var(--bg);color:var(--tx);border:2px
   <header class="top">
     <div class="toprow">
       <button class="daybtn" id="dayBtn" aria-label="Changer de séance"><span class="tag" id="dayShort">LUN</span><span class="daytitle" id="dayTitle">HAUT A</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A8A8A8" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></button>
-      <span id="fox" aria-hidden="true"><img id="foxImg" alt=""></span>
+      <button id="fox" aria-label="Demander une astuce au renard"><img id="foxImg" alt=""></button>
       <button class="ico" id="histBtn" aria-label="Historique"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
       <button class="ico" id="dataBtn" aria-label="Données"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></button>
     </div>
@@ -1498,6 +1498,7 @@ document.addEventListener("click",ev=>{
     }
     if(isPR)S.cutAt=Date.now(),showCut("RECORD!");
     fire(isPR?"record":"set");saveUI();
+    if(isPR)toast(LINES.record[S.ev.n%LINES.record.length],4000);
     wakeOn();
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
     renderSeance();tickUI(true);showCard(openIdx()!==i);return;
@@ -1565,7 +1566,7 @@ function tickUI(force){
   const now=Date.now(),left=Math.max(0,Math.ceil((S.restEnd-now)/1000));
   if(S.restEnd&&left===0&&S.__wasRest){S.__wasRest=false;const dk=$("#dock");dk.classList.add("ding");setTimeout(()=>dk.classList.remove("ding"),2400);try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}}
   if(left>0)S.__wasRest=true;
-  const tipOn=S.tip&&now-S.tipAt<3500&&S.tipAt>=S.ev.at;
+  const tipOn=S.tip&&now-S.tipAt<(S.tipDur||3500)&&S.tipAt>=S.ev.at;
   let key=null;if(tipOn)key="tip";else if(now-S.ev.at<4500)key=S.ev.k;else if(left>0)key="watch";
   const face=key?FACE[key]:"neutre";
   if(face!==lastFace||force){const im=$("#foxImg");im.src=FOX[face];im.style.animation="none";void im.offsetWidth;im.style.animation=ANIM[face];im.style.filter=GLOW[face]||"drop-shadow(0 5px 10px rgba(0,0,0,.6))";lastFace=face;}
@@ -1595,6 +1596,17 @@ $("#dock").addEventListener("click",ev=>{
   if(b.dataset.d==="skip"){if(left>S.restTotal/2&&!S.restNext)fire("skip");S.restEnd=now;S.__wasRest=false;}
   saveUI();tickUI(true);
 });
+/* le renard : une astuce sur l'exercice en cours quand on le touche */
+let foxN=0;
+$("#fox").onclick=()=>{
+  const k=S.cur,oi=openIdx(),i=oi>=0?oi:dayStats(k).auto;
+  if(i<0){toast("Tout est fait. Termine la séance, on file avec le butin.",5000);return;}
+  const e=exOf(k,i),I=INFO[e.n]||{},up=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const tips=(I.t||[]).map(t=>up(t)+".");
+  if(I.x)tips.push("Évite ça : "+cap(I.x)+".");
+  if(!tips.length)tips.push("Pas d'astuce pour cet exercice. Reste propre et contrôlé.");
+  toast(tips[foxN++%tips.length],6000);
+};
 function showCut(word){
   const STY=[["#0B0B0B","#E9E5DC","var(--disp)","30px","normal","none"],["#B8232C","#E9E5DC","var(--body)","34px","italic","none"],["#E9E5DC","#0B0B0B","var(--disp)","28px","normal","3px solid #0B0B0B"],["#0B0B0B","#D2454D","var(--body)","36px","italic","none"]];
   const ROT=[-7,5,-3,8,-5,3,-9];
@@ -1651,7 +1663,7 @@ $("#layer").addEventListener("click",ev=>{
   if(m==="del"){const it=S.det;if(it&&confirm("Supprimer la séance du "+it.e.d+" de l'historique ?")){log[it.k].splice(log[it.k].indexOf(it.e),1);writeLog();closeModal();go("hist");}}
 });
 function msg(t,c){const el=$("#dmsg");if(el){el.textContent=t;el.className="msg "+(c||"");}}
-function toast(t){S.tip=t;S.tipAt=Date.now();S.tipN++;tickUI(true);}
+function toast(t,d){S.tipDur=d||3500;S.tip=t;S.tipAt=Date.now();S.tipN++;tickUI(true);}
 
 function showDays(){
   modal('<div class="veil"><div class="sheet" role="dialog" aria-label="Choisir la séance"><div class="sh"><span class="disp">CHOISIR LA SÉANCE</span><button class="x" data-m="close" aria-label="Fermer">✕</button></div>'
