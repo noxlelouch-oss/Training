@@ -1498,7 +1498,7 @@ document.addEventListener("click",ev=>{
     }
     if(isPR)S.cutAt=Date.now(),showCut("RECORD!");
     fire(isPR?"record":"set");saveUI();
-    if(isPR)toast(LINES.record[S.ev.n%LINES.record.length],4000);
+    if(isPR)toast(LINES.record[S.ev.n%LINES.record.length],2000);
     wakeOn();
     document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
     renderSeance();tickUI(true);showCard(openIdx()!==i);return;
@@ -1572,6 +1572,7 @@ function tickUI(force){
   if(face!==lastFace||force){const im=$("#foxImg");im.src=FOX[face];im.style.animation="none";void im.offsetWidth;im.style.animation=ANIM[face];im.style.filter=GLOW[face]||"drop-shadow(0 5px 10px rgba(0,0,0,.6))";lastFace=face;}
   const bid=tipOn?"tip"+S.tipN:(key?key+S.ev.n:"");
   const text=tipOn?S.tip:"";
+  if(text){const hd=$("#scrSeance .top").getBoundingClientRect();$("#bubble").style.top=Math.max(6,hd.bottom+6)+"px";}
   const bb=$("#bubble");
   if(text+bid!==lastBubble){bb.hidden=!text;bb.textContent=text;bb.dataset.id=bid;bb.style.animation="none";void bb.offsetWidth;bb.style.animation="";lastBubble=text+bid;}
   const st=dayStats(S.cur),cu=curSet();let html;
@@ -1600,13 +1601,15 @@ $("#dock").addEventListener("click",ev=>{
 let foxN=0;
 $("#fox").onclick=()=>{
   const k=S.cur,oi=openIdx(),i=oi>=0?oi:dayStats(k).auto;
-  if(i<0){toast("Tout est fait. Termine la séance, on file avec le butin.",5000);return;}
+  if(i<0){toast("Tout est fait. Termine la séance, on file avec le butin.",3000);return;}
   const e=exOf(k,i),I=INFO[e.n]||{},up=t=>t.charAt(0).toUpperCase()+t.slice(1);
   const tips=(I.t||[]).map(t=>up(t)+".");
   if(I.x)tips.push("Évite ça : "+cap(I.x)+".");
   if(!tips.length)tips.push("Pas d'astuce pour cet exercice. Reste propre et contrôlé.");
-  toast(tips[foxN++%tips.length],6000);
+  toast(tips[foxN++%tips.length],4000);
 };
+/* un tap n'importe où ferme la bulle (sans bloquer le tap) */
+document.addEventListener("pointerdown",ev=>{if(S.tip&&!ev.target.closest("#fox")&&Date.now()-S.tipAt<(S.tipDur||3500)){S.tip="";tickUI(true);}},true);
 function showCut(word){
   const STY=[["#0B0B0B","#E9E5DC","var(--disp)","30px","normal","none"],["#B8232C","#E9E5DC","var(--body)","34px","italic","none"],["#E9E5DC","#0B0B0B","var(--disp)","28px","normal","3px solid #0B0B0B"],["#0B0B0B","#D2454D","var(--body)","36px","italic","none"]];
   const ROT=[-7,5,-3,8,-5,3,-9];
